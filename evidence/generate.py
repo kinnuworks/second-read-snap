@@ -219,13 +219,13 @@ def make(seed, month="2026-12", error_share=0.75):
             continue
         want_error = rng.random() < error_share
         if not want_error:
-            return {"seed": seed, "household": h, "note": note(h), "worker": clean, "error": None, "engine_allotment": L["allotment"]}
+            return {"seed": seed, "household": h, "note": note(h), "worker": clean, "error": None, "engine_allotment": L["allotment"], "engine": eng}
         options = [e for e in ERRORS if applicable(e, h, fig)]
         rng.shuffle(options)
         for e in options:
             w = by_hand(h, fig, e)
             if abs(w["allotment"] - clean["allotment"]) > 1 or abs(w[ERROR_LINE[e]] - clean[ERROR_LINE[e]]) > 1:
-                return {"seed": seed, "household": h, "note": note(h), "worker": w, "error": {"type": e, "line": ERROR_LINE[e]}, "engine_allotment": L["allotment"]}
+                return {"seed": seed, "household": h, "note": note(h), "worker": w, "error": {"type": e, "line": ERROR_LINE[e]}, "engine_allotment": L["allotment"], "engine": eng}
     return None
 
 

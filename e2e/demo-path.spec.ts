@@ -1,0 +1,26 @@
+import { expect, test } from "@playwright/test";
+
+// The demo path a judge takes: open the app, run the second read on the sample case,
+// see the overpayment and the first wrong line with its rule, then decide.
+test("sample case: catches the left-out second job", async ({ page }) => {
+  await page.goto("/?sample=case-3");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("verdict")).toContainText("Overpaid by $200.00 a month", { timeout: 300_000 });
+  await expect(page.getByTestId("root")).toContainText("Earned income");
+  await expect(page.getByTestId("root")).toContainText("7 CFR");
+  await expect(page.getByTestId("sandbox")).toContainText("sandbox");
+  await page.getByTestId("send-back").click();
+  await expect(page.getByTestId("decision")).toContainText("sent back");
+});
+
+test("correct budget: no findings", async ({ page }) => {
+  await page.goto("/?sample=case-0");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("verdict")).toContainText("matches the rules", { timeout: 300_000 });
+});
+
+test("missing rent: refuses to guess", async ({ page }) => {
+  await page.goto("/?sample=missing-rent");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("missing")).toContainText("rent", { timeout: 300_000 });
+});

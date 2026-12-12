@@ -1,0 +1,36 @@
+// The comparison against seeded cases with one planted error each (building slice, seeds 0-49).
+// Run: node --test tests/diff.test.ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { compare } from "../src/lib/diff.ts";
+import type { EngineResult, Household, WorkerBudget } from "../src/lib/types.ts";
+
+type Case = { seed: number; household: Household; worker: WorkerBudget; engine: EngineResult; engine_allotment: number; error: { type: string; line: string } | null };
+const cases: Case[] = JSON.parse(readFileSync(new URL("../evidence/cases-dev.json", import.meta.url), "utf8")).cases;
+
+test("there are error cases and clean cases to test", () => {
+  assert.ok(cases.filter((c) => c.error).length >= 20);
+  assert.ok(cases.filter((c) => !c.error).length >= 5);
+});
+
+for (const c of cases) {
+  test(`seed ${c.seed}: ${c.error ? c.error.type : "clean"}`, () => {
+    const r = compare(c.household, c.worker, c.engine);
+    if (!c.error) {
+      assert.equal(r.findings.length, 0, "a correct budget gets no findings");
+      assert.equal(r.direction, "correct");
+      return;
+    }
+    const root = r.findings.find((f) => f.root);
+    assert.ok(root, "a planted error is found");
+    assert.equal(root!.key, c.error.line, "the first wrong line is the planted one");
+    assert.ok(root!.rule.startsWith("7 CFR"), "it cites the rule");
+    assert.ok(root!.explanation.length > 10);
+    const diff = (c.worker.allotment ?? 0) - c.engine_allotment;
+    if (Math.abs(diff) > 1) {
+      assert.equal(r.direction, diff > 0 ? "overpaid" : "underpaid");
+      assert.ok(Math.abs((r.allotment_difference ?? 0) - diff) <= 1);
+    }
+  });
+}
