@@ -1,5 +1,7 @@
 # Second Read
 
+![Second Read: a SNAP budget with its first wrong line boxed in red](design/out/readme-hero.png)
+
 Second Read rechecks a caseworker's SNAP budget against the federal and state rules before a supervisor approves it, and points to the first line that's wrong, with the rule and the dollars.
 
 On 200 held-out synthetic cases it found all 150 planted errors with 0 false alarms in 50 correct budgets; the same AI model reviewing alone found 107 and raised 30 false alarms (back-test on seeded synthetic cases, not real users; details under Evidence).
@@ -8,14 +10,14 @@ An AI model only reads the case note. The budget is computed by PolicyEngine-US,
 
 ![Second Read catching a second job left out of a budget](docs/core-loop.gif)
 
-Live demo: the link goes here once the cloud sandbox is connected (see "What doesn't work yet").
+Live demo: https://friend-enquiry-xml-sonic.trycloudflare.com (served from the team's machine, with the rules engine in a BoxLite microVM whose outbound network is off).
 
 ## Try it in 30 seconds
 
 1. Open the app. The first sample case is loaded: a Michigan household whose caseworker left a second job out of income.
 2. Press Run second read. In a few seconds it shows "Overpaid by $200.00 a month", the first wrong line (earned income), and the rule (7 CFR 273.9(b)).
 3. Pick the sample "Note with no rent amount". Second Read refuses to compute and asks for the rent instead of guessing.
-4. Open QC replay to see how often it catches the planted error, and replay held-out cases live.
+4. Open Test results to see how often it catches the planted error, and replay held-out cases live.
 
 ## Why states need it before FY2028
 
@@ -47,7 +49,7 @@ caseworker's budget ───────────────► line-by-lin
 
 ## How it uses the partner tech
 
-- Sandcovery (`src/lib/sandbox.ts`, `runSandcovery`): one routed cloud sandbox runs the rules engine for the hosted app; the engine is installed once and kept warm across checks.
+- Sandcovery (`src/lib/sandbox.ts`, `runSandcovery`): the hosted path: one routed cloud sandbox gets the rules engine installed once and kept warm across checks. Sandbox creation and commands run on it; a full engine run hasn't fit in the trial yet (see below).
 - BoxLite (`src/lib/sandbox.ts`, `runBoxlite`; `engine/Dockerfile`): local mode. The engine image boots in a microVM with outbound network off, and the app checks that from inside the box on every start, so case data never leaves the machine.
 - Wellknown: not connected yet (see below).
 
@@ -78,7 +80,7 @@ Limits, in numbers: zero real users and zero real case files; 400 synthetic held
 
 ## What doesn't work yet
 
-- The hosted demo needs a Sandcovery key, which isn't connected yet; the app runs end to end locally on BoxLite.
+- The live demo runs on BoxLite on the team's own machine, behind a Cloudflare tunnel. The Sandcovery path creates and drives a real cloud sandbox, but its no-account trial ran out of time before the engine finished installing, so no budget has been computed on Sandcovery yet.
 - Wellknown listing and signed receipts aren't built (no key yet).
 - Second Read takes pasted notes and budgets. It isn't connected to any state eligibility system.
 - Homeless households need a yes or no on whether they pay any shelter cost; the amount isn't needed for the flat homeless standard.
