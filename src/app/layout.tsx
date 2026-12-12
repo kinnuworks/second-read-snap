@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+import "@/styles/design/base.css";
+import "@/styles/design/components.css";
+import "@/styles/design/theme.css";
+import "@/styles/design/app.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Free match for Standards' Söhne.
+const grotesk = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-a", weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   title: "Second Read",
-  description: "A second check on SNAP budgets before approval",
+  description: "Every SNAP budget, rechecked by the rules before it's approved.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={grotesk.variable} suppressHydrationWarning>
+      <body>
+        <Script src="/design/runtime.js" strategy="beforeInteractive" />
+        {children}
+      </body>
     </html>
   );
 }

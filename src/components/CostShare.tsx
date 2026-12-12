@@ -11,8 +11,11 @@ export function CostShare({ state, monthlyDifference }: { state?: string; monthl
   if (!r) return null;
   const off = monthlyDifference ? Math.abs(monthlyDifference) : 0;
   return (
-    <div data-testid="cost-share">
+    <section className="rd-cost" id="cost" data-testid="cost-share">
       <h3>What error costs {r.state}</h3>
+      <p className="rd-cost__rate">
+        <span className="ui-num">{r.error_rate_fy2025.toFixed(2)}%</span> FY2025 payment error rate
+      </p>
       <p>
         {r.state}&apos;s FY2025 SNAP payment error rate was {r.error_rate_fy2025.toFixed(2)}%.{" "}
         {r.delayed
@@ -27,10 +30,10 @@ export function CostShare({ state, monthlyDifference }: { state?: string; monthl
           error rate counts.
         </p>
       )}
-      <p>
+      <p className="rd-small">
         Tiers: under 6% pays nothing; 6% to under 8% pays 5%; 8% to under 10% pays 10%; 10% or more pays 15% (7 U.S.C.
         2013(a)(2), as amended by P.L. 119-21). Rates and estimates: <a href={data.url}>CBPP, 23 Jul 2026, Table 1</a>.
       </p>
-    </div>
+    </section>
   );
 }
