@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import samples from "@/lib/samples.json";
 import type { EngineResult, Finding } from "@/lib/types";
@@ -89,7 +90,9 @@ export default function Home() {
   return (
     <main style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 16px", fontFamily: "system-ui, sans-serif" }}>
       <h1 style={{ marginBottom: 4 }}>Second Read</h1>
-      <p style={{ marginTop: 0 }}>Every SNAP budget, rechecked by the rules before it&apos;s approved.</p>
+      <p style={{ marginTop: 0 }}>
+        Every SNAP budget, rechecked by the rules before it&apos;s approved. <Link href="/replay">QC replay: how often it catches the error</Link>
+      </p>
 
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
         <div>
