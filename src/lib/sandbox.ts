@@ -15,7 +15,15 @@ import type { EngineResult, Household, SandboxRun } from "./types";
 
 export const ENGINE_VERSION = "2.222.14";
 const ENGINE_DIR = path.join(process.cwd(), "engine");
-const INSTALL = `pip install --quiet --no-cache-dir policyengine-us==${ENGINE_VERSION}`;
+// The Python that runs the engine: our own environment if setup made one, else the system's.
+const PY = (base: string) => `$( [ -x ${base}/py/bin/python ] && echo ${base}/py/bin/python || command -v python || command -v python3 )`;
+// With Python 3.10 or newer, pip installs the engine; an older system Python (Amazon Linux's 3.9)
+// gets a Python 3.12 environment from uv first.
+const INSTALL = (base: string) =>
+  `P=${PY(base)}; if [ -n "$P" ] && "$P" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then ` +
+  `"$P" -m pip install --quiet --no-cache-dir policyengine-us==${ENGINE_VERSION}; else ` +
+  `(command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null) && export PATH="$HOME/.local/bin:$PATH" && ` +
+  `uv venv --quiet -p 3.12 ${base}/py && uv pip install --quiet -p ${base}/py/bin/python policyengine-us==${ENGINE_VERSION}; fi`;
 
 export class SandboxError extends Error {}
 
@@ -24,10 +32,22 @@ type Exec = (command: string, timeoutSeconds: number) => Promise<ExecResult>;
 
 const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64");
 
-function engineBundle() {
+function engineBundle(base = "/opt/sr") {
   const files = ["budget.py", "standards.json", "serve.py"].map((n) => [n, readFileSync(path.join(ENGINE_DIR, n), "utf8")] as const);
   const hash = createHash("sha256").update(ENGINE_VERSION + JSON.stringify(files)).digest("hex").slice(0, 12);
-  return { files, hash, dir: `/opt/sr/${hash}`, queue: `/tmp/sr/q-${hash}` };
+  return { files, hash, base, dir: `${base}/${hash}`, queue: `/tmp/sr/q-${hash}` };
+}
+
+// Where the engine lives in each sandbox: /opt/sr when we can write there (root), else under $HOME.
+const bases = new Map<string, string>();
+async function baseFor(exec: Exec, where: string): Promise<string> {
+  let base = bases.get(where);
+  if (!base) {
+    const r = await exec(`(mkdir -p /opt/sr 2>/dev/null && [ -w /opt/sr ] && echo /opt/sr) || (mkdir -p "$HOME/.sr" && echo "$HOME/.sr")`, 30);
+    base = r.stdout.trim().split("\n").pop() || "/opt/sr";
+    bases.set(where, base);
+  }
+  return base;
 }
 
 // One setup at a time per sandbox: concurrent first requests wait for the same worker
@@ -44,20 +64,20 @@ function ensureWorker(exec: Exec, where: string): Promise<void> {
 
 /** Installs the engine if needed, writes this version's files and starts its worker; returns once it is loaded. */
 async function startWorker(exec: Exec, where: string): Promise<void> {
-  const b = engineBundle();
+  const b = engineBundle(await baseFor(exec, where));
   const alive = `[ -e ${b.queue}/READY ] && kill -0 $(cat ${b.queue}/READY) 2>/dev/null`;
   const up = await exec(`${alive} && echo UP || echo DOWN`, 30);
   if (up.stdout.includes("UP")) return;
 
-  const probe = await exec(`python -c "from policyengine_us import Simulation" 2>&1 | tail -1`, 280);
+  const probe = await exec(`${PY(b.base)} -c "from policyengine_us import Simulation" 2>&1 | tail -1`, 280);
   if (probe.exitCode !== 0 || probe.stdout.trim() !== "") {
-    const r = await exec(INSTALL, 600);
+    const r = await exec(INSTALL(b.base), 600);
     if (r.exitCode !== 0) throw new SandboxError(`engine install failed in ${where}: ${r.stderr.slice(-400)}`);
   }
   const write = b.files.map(([n, c]) => `echo ${b64(c)} | base64 -d > ${b.dir}/${n}`).join(" && ");
   const start = await exec(
-    `(pkill -f '/opt/sr/.*/serve.py' || true) && mkdir -p ${b.dir} && ${write} && rm -rf ${b.queue} && mkdir -p ${b.queue} && ` +
-      `(nohup setsid python ${b.dir}/serve.py ${b.queue} > ${b.queue}.log 2>&1 < /dev/null &) && ` +
+    `(pkill -f '${b.base}/.*/serve.py' || true) && mkdir -p ${b.dir} && ${write} && rm -rf ${b.queue} && mkdir -p ${b.queue} && ` +
+      `(nohup setsid ${PY(b.base)} ${b.dir}/serve.py ${b.queue} > ${b.queue}.log 2>&1 < /dev/null &) && ` +
       `for i in $(seq 480); do [ -e ${b.queue}/READY ] && break; sleep 0.5; done; ` +
       `[ -e ${b.queue}/READY ] && echo READY || (tail -20 ${b.queue}.log; exit 1)`,
     280,
@@ -67,8 +87,8 @@ async function startWorker(exec: Exec, where: string): Promise<void> {
   }
 }
 
-async function runCase(exec: Exec, h: Household): Promise<EngineResult> {
-  const b = engineBundle();
+async function runCase(exec: Exec, h: Household, where: string): Promise<EngineResult> {
+  const b = engineBundle(await baseFor(exec, where));
   const id = Math.random().toString(36).slice(2, 10);
   const r = await exec(
     `echo ${b64(JSON.stringify(h))} | base64 -d > ${b.queue}/${id}.in && mv ${b.queue}/${id}.in ${b.queue}/${id}.json && ` +
@@ -100,8 +120,13 @@ const EGRESS_PROBE = `python -c "import socket; socket.create_connection(('1.1.1
 async function boxlite() {
   if (!boxPromise) {
     boxPromise = (async () => {
-      const { SimpleBox } = await import("@boxlite-ai/boxlite");
+      const { SimpleBox, getJsBoxlite } = await import("@boxlite-ai/boxlite");
+      // BOXLITE_HOME gives this server its own BoxLite folder, so a second server (the public one)
+      // can run beside a dev server; BoxLite lets one process use a folder at a time.
+      const home = process.env.BOXLITE_HOME;
+      const runtime = home ? new (getJsBoxlite())({ homeDir: home }) : undefined;
       const box = new SimpleBox({
+        ...(runtime ? { runtime } : {}),
         ...(OFFLINE_ROOTFS
           ? {
               name: "second-read-engine-offline",
@@ -135,7 +160,7 @@ async function runBoxlite(h: Household): Promise<SandboxRun> {
   const t = Date.now();
   const { box, exec, network } = await boxlite();
   await ensureWorker(exec, "BoxLite");
-  const result = await runCase(exec, h);
+  const result = await runCase(exec, h, "BoxLite");
   return { backend: "boxlite", sandbox_id: box.id, provider: "BoxLite microVM (local)", network, seconds: (Date.now() - t) / 1000, result };
 }
 
@@ -157,7 +182,9 @@ async function sc(pathname: string, init: RequestInit & { json?: unknown } = {})
   return text ? JSON.parse(text) : {};
 }
 
-const SC_IMAGE = process.env.SANDCOVERY_IMAGE ?? "python:3.12-slim";
+// No image by default: the provider's own Linux, so routing can pick any provider (Amazon EC2,
+// which backs trial and free capacity, can't run a custom image). The worker brings its own Python.
+const SC_IMAGE = process.env.SANDCOVERY_IMAGE || null;
 
 type ScSandbox = { id: string; status?: string; image?: string | null; provider?: string; slug?: string; expires_at?: string };
 
@@ -180,11 +207,11 @@ async function findOrCreateSandbox(): Promise<{ id: string; provider?: string }>
   const list = await sc(`/sandboxes`);
   const items: ScSandbox[] = list.data ?? [];
   const soon = Date.now() + 5 * 60 * 1000;
-  const found = items.find((s) => s.image === SC_IMAGE && s.status === "running" && (!s.expires_at || Date.parse(s.expires_at) > soon));
+  const found = items.find((s) => (s.image ?? null) === SC_IMAGE && s.status === "running" && (!s.expires_at || Date.parse(s.expires_at) > soon));
   if (found) return { id: found.id, provider: found.provider ?? found.slug };
   const created: ScSandbox = await sc(`/sandboxes`, {
     method: "POST",
-    json: { image: SC_IMAGE, slug: process.env.SANDCOVERY_SLUG ?? "sandcovery/2x4:cheapest", ttl_seconds: Number(process.env.SANDCOVERY_TTL ?? 21600) },
+    json: { ...(SC_IMAGE ? { image: SC_IMAGE } : {}), slug: process.env.SANDCOVERY_SLUG ?? "sandcovery/2x4", ttl_seconds: Number(process.env.SANDCOVERY_TTL ?? 21600) },
   });
   return { id: created.id, provider: created.provider ?? created.slug };
 }
@@ -194,7 +221,7 @@ async function runSandcovery(h: Household): Promise<SandboxRun> {
   const { id, provider } = await warmSandbox();
   const exec = scExec(id);
   await ensureWorker(exec, `Sandcovery sandbox ${id}`);
-  const result = await runCase(exec, h);
+  const result = await runCase(exec, h, `Sandcovery sandbox ${id}`);
   return { backend: "sandcovery", sandbox_id: id, provider, seconds: (Date.now() - t) / 1000, result };
 }
 
