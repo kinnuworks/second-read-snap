@@ -1,0 +1,87 @@
+# Second Read
+
+Second Read rechecks a caseworker's SNAP budget against the federal and state rules before a supervisor approves it, and points to the first line that's wrong, with the rule and the dollars.
+
+An AI model only reads the case note. The budget is computed by PolicyEngine-US, an open-source rules engine, inside a sandbox (a Sandcovery cloud sandbox, or a BoxLite microVM on the agency's own machine with outbound network off), so every number comes from code that runs the rules.
+
+![Second Read catching a second job left out of a budget](docs/core-loop.gif)
+
+Live demo: the link goes here once the cloud sandbox is connected (see "What doesn't work yet").
+
+## Try it in 30 seconds
+
+1. Open the app. The first sample case is loaded: a Michigan household whose caseworker left a second job out of income.
+2. Press Run second read. In a few seconds it shows "Overpaid by $200.00 a month", the first wrong line (earned income), and the rule (7 CFR 273.9(b)).
+3. Pick the sample "Note with no rent amount". Second Read refuses to compute and asks for the rent instead of guessing.
+4. Open QC replay to see how often it catches the planted error, and replay held-out cases live.
+
+## Why states need it before FY2028
+
+From fiscal year 2028, a state pays part of its SNAP benefit costs based on its payment error rate: 5% at 6% to under 8%, 10% at 8% to under 10%, and 15% at 10% or more (7 U.S.C. 2013(a)(2), as amended by P.L. 119-21). The national error rate for FY2025 was 10.62% (USDA). Income is 55.50% of the errors quality control finds, and 56.98% of errors are caused by the agency, not the household (FNS QC report, FY2023). States already run second-party reviews before certification (FNS payment accuracy tips). Second Read runs that review through the rules engine.
+
+## How it works
+
+1. Read the note. An AI model turns the caseworker's note (English or Spanish) and any pay stub photos into household facts: members, ages, each paycheck and how often it's paid, rent, utilities, child care, child support, medical costs. It copies amounts; it never computes. Any fact the budget needs that the note doesn't give is listed as missing, and the check stops there.
+2. Compute the budget in a sandbox. The facts go to `engine/budget.py`, which runs PolicyEngine-US 2.222.14 inside the sandbox. A worker process keeps the engine loaded, so a warm check takes about a second. Where a state's published figure is newer than the engine's, `engine/standards.json` overrides it with the source (Missouri's FY2027 utility allowance).
+3. Compare line by line. `src/lib/diff.ts` lines up the caseworker's budget against the engine's, names the first line that differs, explains it from the numbers ("biweekly pay was converted ×2 instead of ×2.15") and marks every later line as following from it.
+4. Decide. The supervisor approves or sends the case back. The result shows what the state's error rate will cost it from FY2028 (CBPP estimates) and what this one budget was off by in a year.
+
+```
+case note + pay stubs ──► AI model (extract facts only) ──► household facts
+                                                              │
+                                     sandbox: PolicyEngine-US engine (worker kept warm)
+                                                              │
+caseworker's budget ───────────────► line-by-line comparison ◄┘ ──► first wrong line, rule, $ a month
+```
+
+## How it uses the partner tech
+
+- Sandcovery (`src/lib/sandbox.ts`, `runSandcovery`): one routed cloud sandbox runs the rules engine for the hosted app; the engine is installed once and kept warm across checks.
+- BoxLite (`src/lib/sandbox.ts`, `runBoxlite`; `engine/Dockerfile`): local mode. The engine image boots in a microVM with outbound network off, and the app checks that from inside the box on every start, so case data never leaves the machine.
+- Wellknown: not connected yet (see below).
+
+## Evidence
+
+Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on published worked budgets from the Missouri SNAP manual and the FNS eligibility page, and a back-test on seeded synthetic cases against the same AI model working alone. Each one reruns from the repo with one command.
+
+Claim: the engine reproduces published hand-worked budgets.
+Evidence type: Back-test on public data (Missouri SNAP manual worked examples and the FNS SNAP eligibility page example, FY2027), not real users.
+Data: Missouri Family Support Division, "Manually calculating a SNAP budget", Examples 1 to 4; FNS "SNAP Eligibility" page, Tables 2, 3 and 5. 5 examples.
+Result: all 4 Missouri allotments match exactly ($1,023, $971, $562, $691). The FNS example matches every step except the page's $217 standard deduction for 4 people; the FY2027 figure is $229 (FNS COLA memo, and the Missouri manual's own table), which moves net income from $1,056.50 to $1,039.
+Rerun: `.venv/bin/python -I tests/test_engine.py`. Limits: 5 examples; one state manual.
+
+Claim: Second Read finds the planted budget error more often than the same model reviewing alone, with fewer false alarms.
+Evidence type: Back-test on seeded synthetic cases (generator in `evidence/`, error types from the FNS QC report), not real users.
+Data: 200 synthetic households per slice from `evidence/generate.py` (sizes 1 to 6, 10 states, weekly to monthly pay), 150 with one planted error of 9 common types and 50 correct. Baseline: the same AI model given the same note and budget (`evidence/baseline_prompt.md`).
+Result, first held-out run (seeds 1000 to 1199): Second Read found 146 of 150 planted errors (95% interval 93.3% to 99.0%) with 3 false alarms in 50 correct budgets; the model alone found 106 of 150 (62.9% to 77.4%) with 21 false alarms. That run missed our own 5% false-alarm bar and exposed two bugs (separately listed paychecks were averaged; rate limits weren't retried).
+Result, second held-out run after the fixes (seeds 2000 to 2199, committed before it ran): 150 of 150 (97.5% to 100%) with 0 false alarms in 50 (0% to 7.1%); the model alone found 107 of 150 (63.6% to 78.0%) with 30 false alarms in 50.
+Rerun: `node --env-file=.env.local evidence/run_eval.mjs evidence/cases-test2.json evidence/results-test2` with the app running. Limits: the case notes come from a template, so they are cleaner than real notes; the evaluation plan and every change to it are in `evidence/EVAL_PLAN.md`.
+
+Limits, in numbers: zero real users and zero real case files; 400 synthetic held-out cases and 5 published examples; intervals above. The next real test is a state QC unit's own sample of reviewed cases, where the claim holds if Second Read finds at least 90% of the variances QC found, with at most 5% false alarms.
+
+## Check it yourself
+
+- Run the checks: `./check.sh` (typecheck, the published-example tests, the comparison on 50 seeded cases, and the browser walk-through with a video).
+- The evaluation plan, committed before any run: `evidence/EVAL_PLAN.md`.
+- Raw results per case: `evidence/results-test/rows.json`, `evidence/results-test2/rows.json`.
+
+## What doesn't work yet
+
+- The hosted demo needs a Sandcovery key, which isn't connected yet; the app runs end to end locally on BoxLite.
+- Wellknown listing and signed receipts aren't built (no key yet).
+- Second Read takes pasted notes and budgets. It isn't connected to any state eligibility system.
+- Homeless households need a yes or no on whether they pay any shelter cost; the amount isn't needed for the flat homeless standard.
+- It doesn't decide eligibility. The supervisor does.
+
+## Run it locally
+
+```bash
+npm install
+uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python policyengine-us==2.222.14
+echo "ANTHROPIC_API_KEY=..." > .env.local
+npm run dev
+```
+
+Local mode with no network: build the engine image with `docker buildx build --platform linux/arm64 --output type=oci,dest=engine-oci.tar engine`, unpack it into a folder, and set `BOXLITE_ROOTFS` to that folder in `.env.local`.
+
+MIT licence.
