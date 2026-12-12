@@ -17,7 +17,12 @@ const perMinute = new RateLimiter(Number(process.env.RATE_PER_MIN ?? 40), 60_000
 const perDay = new RateLimiter(Number(process.env.RATE_PER_DAY ?? 400), 86_400_000);
 
 function callerKey(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
+  return (
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    req.headers.get("x-real-ip") ||
+    "local"
+  );
 }
 
 interface CheckRequest {

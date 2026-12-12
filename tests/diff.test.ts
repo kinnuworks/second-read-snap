@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { compare } from "../src/lib/diff.ts";
+import { compare, explain } from "../src/lib/diff.ts";
 import type { EngineResult, Household, WorkerBudget } from "../src/lib/types.ts";
 
 type Case = { seed: number; household: Household; worker: WorkerBudget; engine: EngineResult; engine_allotment: number; error: { type: string; line: string } | null };
@@ -34,3 +34,12 @@ for (const c of cases) {
     }
   });
 }
+
+// Bug check 13 Dec (9f43aff): a zero on a line that isn't a deduction was called "This deduction was left out".
+test("a zero on an income, net income or allotment line isn't called a deduction", () => {
+  const h = { state: "OH", month: "2026-12", rent_monthly: 800, heating_cooling: true, members: [{ id: "A", age: 30 }] } as Household;
+  for (const key of ["gross_income", "unearned_income", "net_income", "allotment"]) {
+    assert.doesNotMatch(explain(key, 0, 500, h), /deduction/i, key);
+  }
+  assert.match(explain("dependent_care_deduction", 0, 200, h), /deduction was left out/);
+});

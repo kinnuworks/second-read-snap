@@ -42,7 +42,11 @@ export function explain(key: string, worker: number, engine: number, h: Househol
       ? `Earned income is ${money(engine - worker)} less than the converted pay: an income source may be left out.`
       : `Earned income is ${money(worker - engine)} more than the converted pay.`;
   }
-  if (worker === 0 && engine > 0) return `This deduction was left out. The household qualifies for ${money(engine)}.`;
+  if (worker === 0 && engine > 0) {
+    if (key.endsWith("_deduction") || key === "utility_allowance") return `This deduction was left out. The household qualifies for ${money(engine)}.`;
+    if (key === "unearned_income" || key === "gross_income") return `Income on this line was left out: the rules count ${money(engine)}.`;
+    return `The budget has $0.00 here; the rules give ${money(engine)}.`;
+  }
   if (key === "utility_allowance")
     return `The state's allowance for this household is ${money(engine)}; the budget used ${money(worker)}. Heating or cooling costs qualify a household for the full standard utility allowance.`;
   if (key === "standard_deduction") return `The standard deduction for this household size is ${money(engine)}, not ${money(worker)}.`;
