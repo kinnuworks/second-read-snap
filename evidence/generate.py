@@ -33,6 +33,7 @@ ERRORS = [
     "dependent_care_omitted", # dependent care deduction left out
     "shelter_capped_ed",      # shelter cap applied to an elderly/disabled household
     "income_source_left_out", # a second job or benefit left out of gross income
+    "child_support_not_deducted",  # court-ordered child support paid, not deducted
 ]
 
 # Which line the planted error first changes.
@@ -45,6 +46,7 @@ ERROR_LINE = {
     "dependent_care_omitted": "dependent_care_deduction",
     "shelter_capped_ed": "excess_shelter_deduction",
     "income_source_left_out": "earned_income",
+    "child_support_not_deducted": "child_support_deduction",
 }
 
 
@@ -66,6 +68,8 @@ def household(rng, month):
                 freq = rng.choice(["weekly", "biweekly", "biweekly", "semimonthly", "monthly"])
                 per = {"weekly": (180, 520), "biweekly": (380, 1100), "semimonthly": (400, 1150), "monthly": (800, 2300)}[freq]
                 m["earned_income"] = [{"amount": round(rng.uniform(*per), 2), "frequency": freq}]
+                if rng.random() < 0.12:
+                    m["child_support_paid_monthly"] = rng.choice([150, 225, 300, 410])
                 if rng.random() < 0.15:
                     m["earned_income"].append({"amount": round(rng.uniform(120, 300), 2), "frequency": "weekly"})
             if m.get("disabled") or age >= 60:
@@ -102,6 +106,8 @@ def note(h):
             parts.append(f"{name} gets {kind} of ${m['social_security_monthly']:.2f} a month.")
         if m.get("disabled"):
             parts.append(f"{name} is disabled.")
+        if m.get("child_support_paid_monthly"):
+            parts.append(f"{name} pays court-ordered child support of ${m['child_support_paid_monthly']:.2f} a month for a child outside the home.")
         if m.get("medical_monthly"):
             parts.append(f"{name} pays ${m['medical_monthly']:.2f} a month out of pocket for prescriptions and copays.")
     parts.append(f"Rent is ${h['rent_monthly']:.2f} a month.")
@@ -130,8 +136,9 @@ def by_hand(h, figures, error=None):
     eid = 0.0 if error == "eid_omitted" else round(earned * 0.2, 2)
     std = figures["std_wrong"] if error == "std_wrong_size" else figures["standard_deduction"]
     dc = 0.0 if error == "dependent_care_omitted" else float(h.get("dependent_care_monthly") or 0)
+    cs = 0.0 if error == "child_support_not_deducted" else figures["child_support_deduction"]
     med = figures["medical_deduction"]
-    adj = max(gross - eid - std - dc - med, 0)
+    adj = max(gross - eid - std - dc - cs - med, 0)
     sua = 0.0 if error == "sua_basic" else figures["utility_allowance"]
     possible = max(float(h["rent_monthly"]) + sua - adj / 2, 0)
     capped = (not figures["elderly_disabled"]) or error == "shelter_capped_ed"
@@ -147,6 +154,7 @@ def by_hand(h, figures, error=None):
         "earned_income_deduction": eid,
         "standard_deduction": std,
         "dependent_care_deduction": dc,
+        "child_support_deduction": cs,
         "medical_deduction": med,
         "utility_allowance": sua,
         "excess_shelter_deduction": round(excess, 2),
@@ -176,6 +184,7 @@ def figures_for(h, engine):
         "standard_deduction": L["standard_deduction"],
         "std_wrong": alt["standard_deduction"],
         "medical_deduction": L["medical_deduction"],
+        "child_support_deduction": L["child_support_deduction"],
         "utility_allowance": L["utility_allowance"],
         "max_allotment": L["max_allotment"],
         "shelter_cap": cap,
@@ -202,11 +211,15 @@ def applicable(error, h, figures):
         return bool(h.get("dependent_care_monthly"))
     if error == "shelter_capped_ed":
         return figures["elderly_disabled"]
+    if error == "child_support_not_deducted":
+        return figures["child_support_deduction"] > 0
     return False
 
 
-def make(seed, month="2026-12", error_share=0.75):
+def make(seed, month="2026-12"):
+    """One case per seed. Every fourth seed is a correct budget (50 of the 200 test seeds)."""
     rng = random.Random(seed)
+    want_error = seed % 4 != 0
     for _ in range(50):
         h = household(rng, month)
         eng = compute(h)
@@ -217,7 +230,6 @@ def make(seed, month="2026-12", error_share=0.75):
         # so every difference in an error case comes from the planted mistake.
         if any(abs(clean[k] - L[k]) > 1 for k in clean):
             continue
-        want_error = rng.random() < error_share
         if not want_error:
             return {"seed": seed, "household": h, "note": note(h), "worker": clean, "error": None, "engine_allotment": L["allotment"], "engine": eng}
         options = [e for e in ERRORS if applicable(e, h, fig)]
