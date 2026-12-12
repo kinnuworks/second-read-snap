@@ -110,7 +110,7 @@ async function runCase(exec: Exec, h: Household, where: string): Promise<EngineR
 // ---------- BoxLite: a local microVM on this machine (local mode) ----------
 
 type BoxLike = { exec(cmd: string, ...args: string[]): Promise<ExecResult>; id: string };
-let boxRuntime: import("@boxlite-ai/boxlite").SimpleBoxOptions["runtime"] | null = null;
+let boxRuntime: NonNullable<import("@boxlite-ai/boxlite").SimpleBoxOptions["runtime"]> | null = null;
 let boxPromise: Promise<{ box: BoxLike; exec: Exec; network: string }> | null = null;
 
 // Local mode with no network: BOXLITE_ROOTFS points at the engine image (engine/Dockerfile,
@@ -127,7 +127,7 @@ async function boxlite() {
       // One runtime per process: a retry after a failed box start must reuse it, or BoxLite refuses
       // the second runtime on the same folder.
       const home = process.env.BOXLITE_HOME;
-      if (home && !boxRuntime) boxRuntime = new (getJsBoxlite())({ homeDir: home }) as typeof boxRuntime;
+      if (home && !boxRuntime) boxRuntime = new (getJsBoxlite())({ homeDir: home }) as unknown as NonNullable<typeof boxRuntime>;
       const runtime = boxRuntime ?? undefined;
       const box = new SimpleBox({
         ...(runtime ? { runtime } : {}),
