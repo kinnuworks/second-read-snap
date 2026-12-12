@@ -1,0 +1,379 @@
+{
+ "source": "CBPP, 'Most States Would Face Significant SNAP Cost Shift Based on 2025 Error Rates', Table 1, 23 Jul 2026",
+ "url": "https://www.cbpp.org/sites/default/files/7-23-26fa.pdf",
+ "note": "FY2028 cost shift from FY2025 error rates; amounts are CBPP's approximate estimates in millions of dollars. delayed = the 2025 error rate exceeds the threshold for a one-year delay (CBPP's footnote).",
+ "statute": "7 U.S.C. 2013(a)(2), as amended by P.L. 119-21: under 6% pays 0; 6% to under 8% pays 5%; 8% to under 10% pays 10%; 10% or more pays 15% of benefit costs, from FY2028.",
+ "states": {
+  "AL": {
+   "state": "Alabama",
+   "error_rate_fy2025": 9.52,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 170
+  },
+  "AK": {
+   "state": "Alaska",
+   "error_rate_fy2025": 23.15,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "AZ": {
+   "state": "Arizona",
+   "error_rate_fy2025": 10.8,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 200
+  },
+  "AR": {
+   "state": "Arkansas",
+   "error_rate_fy2025": 8.81,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 50
+  },
+  "CA": {
+   "state": "California",
+   "error_rate_fy2025": 10.93,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 1900
+  },
+  "CO": {
+   "state": "Colorado",
+   "error_rate_fy2025": 10.09,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 210
+  },
+  "CT": {
+   "state": "Connecticut",
+   "error_rate_fy2025": 9.08,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 80
+  },
+  "DE": {
+   "state": "Delaware",
+   "error_rate_fy2025": 16.0,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "DC": {
+   "state": "District of Columbia",
+   "error_rate_fy2025": 18.66,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "FL": {
+   "state": "Florida",
+   "error_rate_fy2025": 12.97,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 900
+  },
+  "GA": {
+   "state": "Georgia",
+   "error_rate_fy2025": 15.21,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "GU": {
+   "state": "Guam",
+   "error_rate_fy2025": 11.7,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 25
+  },
+  "HI": {
+   "state": "Hawai\u2018i",
+   "error_rate_fy2025": 10.92,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 100
+  },
+  "ID": {
+   "state": "Idaho",
+   "error_rate_fy2025": 3.85,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "IL": {
+   "state": "Illinois",
+   "error_rate_fy2025": 14.67,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "IN": {
+   "state": "Indiana",
+   "error_rate_fy2025": 9.77,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 130
+  },
+  "IA": {
+   "state": "Iowa",
+   "error_rate_fy2025": 5.34,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "KS": {
+   "state": "Kansas",
+   "error_rate_fy2025": 9.44,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 40
+  },
+  "KY": {
+   "state": "Kentucky",
+   "error_rate_fy2025": 4.7,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "LA": {
+   "state": "Louisiana",
+   "error_rate_fy2025": 8.14,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 170
+  },
+  "ME": {
+   "state": "Maine",
+   "error_rate_fy2025": 10.81,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 50
+  },
+  "MD": {
+   "state": "Maryland",
+   "error_rate_fy2025": 13.08,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 220
+  },
+  "MA": {
+   "state": "Massachusetts",
+   "error_rate_fy2025": 12.49,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 350
+  },
+  "MI": {
+   "state": "Michigan",
+   "error_rate_fy2025": 9.89,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 300
+  },
+  "MN": {
+   "state": "Minnesota",
+   "error_rate_fy2025": 12.58,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 130
+  },
+  "MS": {
+   "state": "Mississippi",
+   "error_rate_fy2025": 9.51,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 75
+  },
+  "MO": {
+   "state": "Missouri",
+   "error_rate_fy2025": 8.67,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 150
+  },
+  "MT": {
+   "state": "Montana",
+   "error_rate_fy2025": 8.86,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 15
+  },
+  "NE": {
+   "state": "Nebraska",
+   "error_rate_fy2025": 5.9,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "NV": {
+   "state": "Nevada",
+   "error_rate_fy2025": 6.22,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 50
+  },
+  "NH": {
+   "state": "New Hampshire",
+   "error_rate_fy2025": 8.85,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 15
+  },
+  "NJ": {
+   "state": "New Jersey",
+   "error_rate_fy2025": 6.86,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 100
+  },
+  "NM": {
+   "state": "New Mexico",
+   "error_rate_fy2025": 16.81,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "NY": {
+   "state": "New York",
+   "error_rate_fy2025": 13.18,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 1150
+  },
+  "NC": {
+   "state": "North Carolina",
+   "error_rate_fy2025": 7.36,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 140
+  },
+  "ND": {
+   "state": "North Dakota",
+   "error_rate_fy2025": 9.89,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 15
+  },
+  "OH": {
+   "state": "Ohio",
+   "error_rate_fy2025": 6.76,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 150
+  },
+  "OK": {
+   "state": "Oklahoma",
+   "error_rate_fy2025": 11.04,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 220
+  },
+  "OR": {
+   "state": "Oregon",
+   "error_rate_fy2025": 14.14,
+   "share_pct": 0,
+   "delayed": true,
+   "cost_shift_musd": 0
+  },
+  "PA": {
+   "state": "Pennsylvania",
+   "error_rate_fy2025": 9.21,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 410
+  },
+  "RI": {
+   "state": "Rhode Island",
+   "error_rate_fy2025": 12.42,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 50
+  },
+  "SC": {
+   "state": "South Carolina",
+   "error_rate_fy2025": 8.8,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 120
+  },
+  "SD": {
+   "state": "South Dakota",
+   "error_rate_fy2025": 2.47,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "TN": {
+   "state": "Tennessee",
+   "error_rate_fy2025": 9.44,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 160
+  },
+  "TX": {
+   "state": "Texas",
+   "error_rate_fy2025": 9.34,
+   "share_pct": 10,
+   "delayed": false,
+   "cost_shift_musd": 725
+  },
+  "UT": {
+   "state": "Utah",
+   "error_rate_fy2025": 5.54,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "VT": {
+   "state": "Vermont",
+   "error_rate_fy2025": 5.38,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "VI": {
+   "state": "Virgin Islands",
+   "error_rate_fy2025": 5.36,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "VA": {
+   "state": "Virginia",
+   "error_rate_fy2025": 12.32,
+   "share_pct": 15,
+   "delayed": false,
+   "cost_shift_musd": 250
+  },
+  "WA": {
+   "state": "Washington",
+   "error_rate_fy2025": 6.98,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 100
+  },
+  "WV": {
+   "state": "West Virginia",
+   "error_rate_fy2025": 6.69,
+   "share_pct": 5,
+   "delayed": false,
+   "cost_shift_musd": 30
+  },
+  "WI": {
+   "state": "Wisconsin",
+   "error_rate_fy2025": 5.72,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  },
+  "WY": {
+   "state": "Wyoming",
+   "error_rate_fy2025": 3.96,
+   "share_pct": 0,
+   "delayed": false,
+   "cost_shift_musd": 0
+  }
+ }
+}

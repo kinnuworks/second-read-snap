@@ -24,3 +24,15 @@ test("missing rent: refuses to guess", async ({ page }) => {
   await page.getByTestId("run").click();
   await expect(page.getByTestId("missing")).toContainText("rent", { timeout: 300_000 });
 });
+
+test("cost-share panel: the state's error rate, its FY2028 share and the source", async ({ page }) => {
+  await page.goto("/?sample=case-3");
+  await page.getByTestId("run").click();
+  const panel = page.getByTestId("cost-share");
+  await expect(panel).toContainText("Michigan", { timeout: 300_000 });
+  await expect(panel).toContainText("9.89%");
+  await expect(panel).toContainText("10% of its SNAP benefit costs");
+  await expect(panel).toContainText("$300 million");
+  await expect(panel).toContainText("$2,400 a year");
+  await expect(panel.getByRole("link", { name: /CBPP/ })).toHaveAttribute("href", /cbpp\.org/);
+});

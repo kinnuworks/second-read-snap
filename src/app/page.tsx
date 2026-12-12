@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import samples from "@/lib/samples.json";
 import type { EngineResult, Finding } from "@/lib/types";
+import { CostShare } from "@/components/CostShare";
 
 const LINES: [string, string][] = [
   ["earned_income", "Earned income (monthly)"],
@@ -190,6 +191,7 @@ export default function Home() {
                   })}
                 </tbody>
               </table>
+              <CostShare state={res.engine?.state} monthlyDifference={res.comparison.allotment_difference} />
               {res.engine?.standards_applied?.map((s) => (
                 <p key={s.label}>
                   Uses the published {s.label}: {money(s.value)} (the engine still had {money(s.engine_value)}). Source: <a href={s.url}>{s.source}</a>
