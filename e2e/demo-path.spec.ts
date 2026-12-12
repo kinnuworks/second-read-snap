@@ -52,3 +52,11 @@ test("local mode: outbound network off, checked", async ({ page }) => {
   await page.getByTestId("run").click();
   await expect(page.getByTestId("sandbox")).toContainText("outbound network off", { timeout: 300_000 });
 });
+
+test("pay stub sample: net pay used instead of gross", async ({ page }) => {
+  await page.goto("/?sample=stub-oh");
+  await expect(page.getByTestId("stubs")).toContainText("1 pay stub attached");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("verdict")).toContainText("Overpaid by $55.00 a month", { timeout: 300_000 });
+  await expect(page.getByTestId("root")).toContainText("Earned income");
+});

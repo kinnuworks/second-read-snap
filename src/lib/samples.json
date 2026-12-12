@@ -37,6 +37,26 @@
   }
  },
  {
+  "id": "stub-oh",
+  "title": "2-person household, OH, pay stub photo: net pay used instead of gross",
+  "note": "Recert, Ohio, benefit month December 2026. Dana, 41, lives with her son Kai, 9. Dana's most recent pay stub is attached (synthetic sample). Rent is $820 a month; she pays her own heat.",
+  "worker": {
+   "earned_income": 1653.5,
+   "unearned_income": 0.0,
+   "gross_income": 1653.5,
+   "earned_income_deduction": 330.7,
+   "standard_deduction": 217.0,
+   "dependent_care_deduction": 0.0,
+   "child_support_deduction": 0.0,
+   "medical_deduction": 0.0,
+   "utility_allowance": 766.0,
+   "excess_shelter_deduction": 769.0,
+   "net_income": 337.0,
+   "allotment": 460.0
+  },
+  "stub": "/samples/stub.png"
+ },
+ {
   "id": "case-7",
   "title": "6-person household, PA: Earned income deduction left out",
   "note": "Recert interview for Sam, 24, in PA, benefit month 2026-12. Household also includes Leo (9), Mia (3), Eli (11), Leo (2), Ava (6). Sam is paid biweekly, gross $413.54 per paycheck. Sam gets SSDI of $1290.00 a month. Sam is disabled. Sam pays $95.00 a month out of pocket for prescriptions and copays. Rent is $1100.00 a month. They pay their own heating bill. Child care costs $400.00 a month so the parent can work.",

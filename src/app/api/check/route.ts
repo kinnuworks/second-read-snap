@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { compare } from "@/lib/diff";
-import { extractHousehold } from "@/lib/extract";
+import { extractHousehold, type StubImage } from "@/lib/extract";
 import { runEngine, SandboxError } from "@/lib/sandbox";
 import type { Household, WorkerBudget } from "@/lib/types";
 
@@ -11,6 +11,7 @@ const DEFAULT_MONTH = "2026-12";
 
 interface CheckRequest {
   note?: string;
+  stubs?: StubImage[];
   household?: Household;
   worker: WorkerBudget;
 }
@@ -29,12 +30,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The case note is longer than 6,000 characters." }, { status: 400 });
   }
 
+  const stubs = body.stubs ?? [];
+  const types = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+  if (!Array.isArray(stubs) || stubs.length > 4 || stubs.some((s) => !types.includes(s?.media_type) || typeof s.data !== "string") || stubs.reduce((n, s) => n + s.data.length, 0) > 4_000_000) {
+    // The host caps a request at 4.5 MB, so the images together stay under about 3 MB.
+    return NextResponse.json({ error: "Pay stubs: up to 4 images (PNG, JPEG, WebP or GIF), about 3 MB in all." }, { status: 400 });
+  }
+
   const started = Date.now();
   try {
     let household = body.household;
     let extraction: { missing: string[]; model: string } | null = null;
     if (!household) {
-      const ex = await extractHousehold(body.note!, DEFAULT_MONTH);
+      const ex = await extractHousehold(body.note!, DEFAULT_MONTH, stubs);
       household = ex.household;
       extraction = { missing: ex.missing, model: ex.model };
     }

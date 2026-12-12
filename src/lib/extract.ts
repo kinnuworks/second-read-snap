@@ -40,7 +40,8 @@ ${SCHEMA}
 Rules:
 - Copy amounts exactly as the note states them. Do not convert pay to monthly; give each paycheck amount and its pay frequency.
 - Each separately stated pay line is its own income source: list every one in "earned_income", even for the same person and the same frequency. Average amounts only when the note says they are recent paychecks from ONE job (for example "last four stubs were ..."); then give one source with the average.
-- If a fact is not in the note, use null and add it to "missing". Never guess.
+- Pay stub images, if attached, come before the note. From each stub take the GROSS pay for that one pay period (not net pay, not year to date) and the pay frequency (printed, or from the pay period dates), as one income source for the person the note names.
+- If a fact is not in the note or the stubs, use null and add it to "missing". Never guess.
 - If the note gives no benefit month, use "${month}".
 - Answer with the JSON only.
 
@@ -53,7 +54,9 @@ export interface Extraction {
   model: string;
 }
 
-export async function extractHousehold(note: string, defaultMonth: string): Promise<Extraction> {
+export type StubImage = { media_type: "image/png" | "image/jpeg" | "image/webp" | "image/gif"; data: string };
+
+export async function extractHousehold(note: string, defaultMonth: string, stubs: StubImage[] = []): Promise<Extraction> {
   // The main key first; the backup key takes over when the main one is refused or out of credit.
   const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_API_KEY_BACKUP].filter(Boolean) as string[];
   if (!keys.length) throw new Error("no model key is set (ANTHROPIC_API_KEY)");
@@ -64,7 +67,15 @@ export async function extractHousehold(note: string, defaultMonth: string): Prom
       msg = await new Anthropic({ apiKey, maxRetries: 6 }).messages.create({
         model: EXTRACT_MODEL,
         max_tokens: 4000,
-        messages: [{ role: "user", content: PROMPT(note, defaultMonth) }],
+        messages: [
+          {
+            role: "user",
+            content: [
+              ...stubs.map((s) => ({ type: "image" as const, source: { type: "base64" as const, media_type: s.media_type, data: s.data } })),
+              { type: "text" as const, text: PROMPT(note, defaultMonth) },
+            ],
+          },
+        ],
       });
       break;
     } catch (e) {

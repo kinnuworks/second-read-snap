@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 // Hand-written notes in the loose way caseworkers write, not the generator's template.
 // Each checks the facts the model pulled out, through the real API.
@@ -63,4 +65,15 @@ test("Spanish note", async ({ request }) => {
   expect(h.rent_monthly).toBe(875);
   expect(h.heating_cooling).toBe(true);
   expect(h.dependent_care_monthly).toBe(300);
+});
+
+test("pay stub photo: gross for the period and the frequency, not net or year to date", async ({ request }) => {
+  const stub = readFileSync(path.join(__dirname, "fixtures", "stub.png")).toString("base64");
+  const r = await request.post("/api/check", {
+    data: { note: "OH, Dec 2026. Dana, 41, and son Kai, 9. Dana's pay stub is attached. Rent $820, pays own heat.", worker, stubs: [{ media_type: "image/png", data: stub }] },
+    timeout: 300_000,
+  });
+  const j = await r.json();
+  expect(j.error, j.error).toBeUndefined();
+  expect(allPay(j.household as H)).toEqual([{ amount: 877.3, frequency: "biweekly" }]);
 });

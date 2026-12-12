@@ -21,7 +21,15 @@ const LINES: [string, string][] = [
   ["allotment", "Monthly allotment"],
 ];
 
-type Sample = { id: string; title: string; note: string; worker: Record<string, number> };
+type Sample = { id: string; title: string; note: string; worker: Record<string, number>; stub?: string };
+type Stub = { name: string; media_type: string; data: string };
+
+async function toStub(blob: Blob, name: string): Promise<Stub> {
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return { name, media_type: blob.type || "image/png", data: btoa(bin) };
+}
 
 interface CheckResponse {
   status?: "checked" | "missing_facts";
@@ -48,12 +56,22 @@ export default function Home() {
   const [res, setRes] = useState<CheckResponse | null>(null);
   const [decision, setDecision] = useState<string | null>(null);
 
+  const [stubs, setStubs] = useState<Stub[]>([]);
+
   function load(id: string) {
     const s = list.find((x) => x.id === id);
     if (!s) return;
     setSampleId(id);
     setNote(s.note);
     setWorker(Object.fromEntries(Object.entries(s.worker).map(([k, v]) => [k, String(v)])));
+    setStubs([]);
+    if (s.stub) {
+      const url = s.stub;
+      fetch(url)
+        .then((r) => r.blob())
+        .then((b) => toStub(b, url.split("/").pop() ?? "stub"))
+        .then((st) => setStubs([st]));
+    }
     setRes(null);
     setDecision(null);
   }
@@ -65,7 +83,7 @@ export default function Home() {
     try {
       const w: Record<string, number> = {};
       for (const [k, v] of Object.entries(worker)) if (v.trim() !== "" && !isNaN(Number(v))) w[k] = Number(v);
-      const r = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ note, worker: w }) });
+      const r = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ note, worker: w, stubs: stubs.map(({ media_type, data }) => ({ media_type, data })) }) });
       setRes((await r.json()) as CheckResponse);
     } catch (e) {
       setRes({ error: `The request failed: ${(e as Error).message}` });
@@ -108,6 +126,29 @@ export default function Home() {
           </label>
           <h2>Case note</h2>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={10} style={{ width: "100%" }} data-testid="note" />
+          <div data-testid="stubs">
+            <label>
+              Pay stub photos (optional, up to 4){" "}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+                onChange={async (e) => {
+                  const files = Array.from(e.target.files ?? []).slice(0, 4);
+                  setStubs(await Promise.all(files.map((f) => toStub(f, f.name))));
+                }}
+              />
+            </label>
+            {stubs.length > 0 && (
+              <p>
+                {stubs.length} pay stub{stubs.length > 1 ? "s" : ""} attached: {stubs.map((s) => s.name).join(", ")}
+              </p>
+            )}
+            {stubs.map((s) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={s.name} src={`data:${s.media_type};base64,${s.data}`} alt={`Pay stub ${s.name}`} style={{ maxWidth: "100%", border: "1px solid #ccc" }} />
+            ))}
+          </div>
           <h2>Caseworker&apos;s budget</h2>
           <table>
             <tbody>
