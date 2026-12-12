@@ -109,7 +109,8 @@ export default function Home() {
     <main style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 16px", fontFamily: "system-ui, sans-serif" }}>
       <h1 style={{ marginBottom: 4 }}>Second Read</h1>
       <p style={{ marginTop: 0 }}>
-        Every SNAP budget, rechecked by the rules before it&apos;s approved. <Link href="/replay">QC replay: how often it catches the error</Link>
+        Every SNAP budget, rechecked by the rules before it&apos;s approved.{" "}
+        <Link href="/replay">Test results: how often it finds a planted error in 400 held-out cases</Link>
       </p>
 
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
@@ -227,8 +228,8 @@ export default function Home() {
                     return (
                       <tr key={k} style={f ? { background: f.root ? "#ffe3e3" : "#fff4e0", color: "#111" } : undefined}>
                         <td>{label}</td>
-                        <td align="right">{worker[k] ? money(Number(worker[k])) : "–"}</td>
-                        <td align="right">{l ? money(l.value) : "–"}</td>
+                        <td align="right" style={{ paddingRight: 12 }}>{worker[k] !== undefined && worker[k] !== "" ? money(Number(worker[k])) : "–"}</td>
+                        <td align="right" style={{ paddingRight: 12 }}>{l ? money(l.value) : "–"}</td>
                         <td>{l?.rule}</td>
                       </tr>
                     );
