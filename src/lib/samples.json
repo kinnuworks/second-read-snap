@@ -1,0 +1,88 @@
+[
+ {
+  "id": "case-3",
+  "title": "3-person household, MI: Second job left out",
+  "note": "Recert interview for Fatima, 51, in MI, benefit month 2026-12. Household also includes Zoe (7), Eli (15). Fatima is paid monthly, gross $898.29 per paycheck. Fatima is paid weekly, gross $270.74 per paycheck. Rent is $1300.00 a month. They pay their own heating bill.",
+  "worker": {
+   "earned_income": 898.29,
+   "unearned_income": 0.0,
+   "gross_income": 898.29,
+   "earned_income_deduction": 179.66,
+   "standard_deduction": 217.0,
+   "dependent_care_deduction": 0.0,
+   "medical_deduction": 0.0,
+   "utility_allowance": 682.0,
+   "excess_shelter_deduction": 769.0,
+   "net_income": 0.0,
+   "allotment": 808.0
+  }
+ },
+ {
+  "id": "case-7",
+  "title": "6-person household, PA: Earned income deduction left out",
+  "note": "Recert interview for Sam, 24, in PA, benefit month 2026-12. Household also includes Leo (9), Mia (3), Eli (11), Leo (2), Ava (6). Sam is paid biweekly, gross $413.54 per paycheck. Sam gets SSDI of $1290.00 a month. Sam is disabled. Sam pays $95.00 a month out of pocket for prescriptions and copays. Rent is $1100.00 a month. They pay their own heating bill. Child care costs $400.00 a month so the parent can work.",
+  "worker": {
+   "earned_income": 889.11,
+   "unearned_income": 1290.0,
+   "gross_income": 2179.11,
+   "earned_income_deduction": 0.0,
+   "standard_deduction": 308.0,
+   "dependent_care_deduction": 400.0,
+   "medical_deduction": 60.0,
+   "utility_allowance": 857.0,
+   "excess_shelter_deduction": 1251.44,
+   "net_income": 160.0,
+   "allotment": 1415.0
+  }
+ },
+ {
+  "id": "case-1",
+  "title": "2-person household, CA: Utility allowance left out",
+  "note": "Recert interview for Keisha, 25, in CA, benefit month 2026-12. Household also includes Luis (45). Keisha is paid weekly, gross $348.45 per paycheck. Luis is paid weekly, gross $345.87 per paycheck. Rent is $850.00 a month. They pay their own heating bill.",
+  "worker": {
+   "earned_income": 2985.58,
+   "unearned_income": 0.0,
+   "gross_income": 2985.58,
+   "earned_income_deduction": 597.12,
+   "standard_deduction": 217.0,
+   "dependent_care_deduction": 0.0,
+   "medical_deduction": 0.0,
+   "utility_allowance": 0.0,
+   "excess_shelter_deduction": 0,
+   "net_income": 2171.0,
+   "allotment": 0.0
+  }
+ },
+ {
+  "id": "case-0",
+  "title": "4-person household, TX: correct budget",
+  "note": "Recert interview for Rosa, 37, in TX, benefit month 2026-12. Household also includes Zoe (15), Max (6), Mia (9). Rosa is paid semimonthly, gross $703.70 per paycheck. Rent is $1300.00 a month. They pay their own heating bill. Child care costs $600.00 a month so the parent can work.",
+  "worker": {
+   "earned_income": 1407.4,
+   "unearned_income": 0.0,
+   "gross_income": 1407.4,
+   "earned_income_deduction": 281.48,
+   "standard_deduction": 229.0,
+   "dependent_care_deduction": 600.0,
+   "medical_deduction": 0.0,
+   "utility_allowance": 445.0,
+   "excess_shelter_deduction": 769.0,
+   "net_income": 0.0,
+   "allotment": 1023.0
+  }
+ },
+ {
+  "id": "missing-rent",
+  "title": "Note with no rent amount (won't guess)",
+  "note": "Recert interview for Dana, 41, in OH, benefit month 2026-12. Household also includes Kai (9). Dana is paid biweekly, gross $780.00 per paycheck. They rent an apartment and pay their own heating bill.",
+  "worker": {
+   "earned_income": 1677.0,
+   "gross_income": 1677.0,
+   "earned_income_deduction": 335.4,
+   "standard_deduction": 217.0,
+   "utility_allowance": 766.0,
+   "net_income": 312.0,
+   "allotment": 694.0
+  }
+ }
+]
