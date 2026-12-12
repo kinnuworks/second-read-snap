@@ -24,7 +24,9 @@ const SCHEMA = `{
       "child_support_paid_monthly": court-ordered child support this person pays per month or 0
     }
   ],
-  "rent_monthly": rent or mortgage per month, or null,
+  "homeless": true if the household has no fixed home (shelter, car, staying with others temporarily), else false,
+  "homeless_shelter_costs": for a homeless household, true if it pays any shelter costs (motel nights, a share of someone's rent), false if none, null if not said; omit otherwise,
+  "rent_monthly": rent or mortgage per month (0 for a homeless household with no stated amount), or null,
   "heating_cooling": true if the household pays for heating or cooling separately, false if it doesn't, null if not said,
   "utility_bills": number of separate utility bills (other than heating/cooling) the household pays, or null,
   "dependent_care_monthly": child or dependent care cost per month or 0,

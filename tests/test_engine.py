@@ -25,6 +25,11 @@ MO = {
              "members": [{"id": "a", "age": 50, "disabled": True, "social_security_monthly": 794, "medical_monthly": 106.92},
                          {"id": "b", "age": 48, "disabled": True, "medical_monthly": 60}]},
             {"allotment": 562, "medical_deduction": 135, "excess_shelter_deduction": 806}),
+    # Example 4: homeless household; the homeless shelter standard replaces rent and utilities.
+    "MO4": ({"state": "MO", "month": "2026-12", "homeless": True, "homeless_shelter_costs": True,
+             "members": [{"id": "a", "age": 40, "disabled": True, "social_security_monthly": 794, "other_unearned_monthly": 234, "medical_monthly": 250},
+                         {"id": "b", "age": 12}, {"id": "c", "age": 9}]},
+            {"medical_deduction": 215, "excess_shelter_deduction": 205.66, "net_income": 390, "allotment": 691}),
 }
 
 
@@ -43,6 +48,35 @@ class MissouriExamples(unittest.TestCase):
     def test_standard_override_is_reported(self):
         r = compute(MO["MO1"][0])
         self.assertTrue(any(s["value"] == 527 for s in r["standards_applied"]))
+
+
+
+class FnsExample(unittest.TestCase):
+    """FNS "SNAP Eligibility" page, Tables 2, 3 and 5 (FY2027 page, updated 3 Nov 2026):
+    4 people, $1,500 earned, $550 Social Security, $362 dependent care, $700 total shelter costs.
+    The page subtracts a $217 standard deduction, but the FY2027 figure for 4 people is $229
+    (FNS FY2027 COLA memo; Missouri manual, FY2027 table). Every other step matches the page;
+    with $229 the net is $1,039 and the allotment $711 (the page shows $1,056.50 and $706)."""
+
+    def test_fns_example(self):
+        h = {"state": "OH", "month": "2026-12", "rent_monthly": 700, "heating_cooling": False, "utility_bills": 0,
+             "dependent_care_monthly": 362,
+             "members": [{"id": "a", "age": 38, "earned_income": [{"amount": 1500, "frequency": "monthly"}]},
+                         {"id": "b", "age": 36, "social_security_monthly": 550}, {"id": "c", "age": 9}, {"id": "d", "age": 6}]}
+        L = lines(compute(h))
+        want = {"gross_income": 2050, "earned_income_deduction": 300, "standard_deduction": 229,
+                "dependent_care_deduction": 362, "utility_allowance": 0, "excess_shelter_deduction": 120.5,
+                "net_income": 1039, "allotment": 711, "max_allotment": 1023}
+        for k, v in want.items():
+            with self.subTest(k):
+                self.assertAlmostEqual(L[k], v, delta=0.6, msg=k)
+
+    def test_page_arithmetic_with_its_own_standard(self):
+        # The page's own figures, worked by its own steps, reach its own answer: the only gap is the $217.
+        adjusted = 2050 - 300 - 217 - 362
+        net = adjusted - (700 - adjusted / 2)
+        self.assertEqual(net, 1056.5)
+        self.assertEqual(1023 - -(-net * 3 // 10), 706)
 
 
 class WontGuess(unittest.TestCase):

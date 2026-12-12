@@ -15,6 +15,8 @@ export interface Household {
   state: string | null;
   month: string | null;
   members: Member[];
+  homeless?: boolean;
+  homeless_shelter_costs?: boolean | null;
   rent_monthly: number | null;
   heating_cooling: boolean | null;
   utility_bills?: number | null;
