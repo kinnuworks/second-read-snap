@@ -81,7 +81,9 @@ export async function extractHousehold(note: string, defaultMonth: string, stubs
     } catch (e) {
       lastError = e;
       const status = (e as { status?: number }).status;
-      if (status !== 401 && status !== 402 && status !== 403 && status !== 400) throw e;
+      // Out of credit comes back as a 400; any other 400 is the request itself, so don't retry it on the backup key.
+      const outOfCredit = status === 400 && /credit/i.test((e as Error).message ?? "");
+      if (status !== 401 && status !== 402 && status !== 403 && !outOfCredit) throw e;
     }
   }
   if (!msg) throw new Error(`the model call failed: ${(lastError as Error)?.message ?? "unknown"}`);

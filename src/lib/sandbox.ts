@@ -169,7 +169,14 @@ const scExec =
   };
 
 /** A running engine sandbox from our image with time left, or a new one. */
-async function warmSandbox(): Promise<{ id: string; provider?: string }> {
+// One lookup-or-create at a time per server instance, so a burst of cold requests makes one sandbox.
+let warming: Promise<{ id: string; provider?: string }> | null = null;
+function warmSandbox(): Promise<{ id: string; provider?: string }> {
+  if (!warming) warming = findOrCreateSandbox().finally(() => (warming = null));
+  return warming;
+}
+
+async function findOrCreateSandbox(): Promise<{ id: string; provider?: string }> {
   const list = await sc(`/sandboxes`);
   const items: ScSandbox[] = list.data ?? [];
   const soon = Date.now() + 5 * 60 * 1000;

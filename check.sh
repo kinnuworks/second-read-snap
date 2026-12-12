@@ -16,7 +16,7 @@ echo "== engine vs published worked examples (Missouri), and refusal to guess"
 "$PY" -I tests/test_engine.py
 "$PY" -I tests/test_serve.py
 echo "== comparison on seeded planted-error cases (building slice)"
-node --test tests/diff.test.ts tests/json.test.ts > .kit/logs/check-diff.log 2>&1 || { tail -40 .kit/logs/check-diff.log; exit 1; }
+node --test tests/diff.test.ts tests/json.test.ts tests/guard.test.ts > .kit/logs/check-diff.log 2>&1 || { tail -40 .kit/logs/check-diff.log; exit 1; }
 grep -E "^ℹ (pass|fail)" .kit/logs/check-diff.log
 echo "== demo path in a real browser, real model and real sandbox (video in .kit/e2e-results)"
 npx playwright test

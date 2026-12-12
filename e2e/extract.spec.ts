@@ -77,3 +77,10 @@ test("pay stub photo: gross for the period and the frequency, not net or year to
   expect(j.error, j.error).toBeUndefined();
   expect(allPay(j.household as H)).toEqual([{ amount: 877.3, frequency: "biweekly" }]);
 });
+
+test("the public route refuses a malformed budget and a raw household, without calling the model", async ({ request }) => {
+  const bad = await request.post("/api/check", { data: { note: "OH, Dec 2026. Dana, 41.", worker: { earned_income: "898" } } });
+  expect(bad.status()).toBe(400);
+  const raw = await request.post("/api/check", { data: { household: { state: "OH", members: [] }, worker: {} } });
+  expect(raw.status()).toBe(400);
+});

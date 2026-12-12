@@ -17,7 +17,7 @@ Live demo: the link goes here once the cloud sandbox is connected (see "What doe
 
 ## Why states need it before FY2028
 
-From fiscal year 2028, a state pays part of its SNAP benefit costs based on its payment error rate: 5% at 6% to under 8%, 10% at 8% to under 10%, and 15% at 10% or more (7 U.S.C. 2013(a)(2), as amended by P.L. 119-21). The national error rate for FY2025 was 10.62% (USDA). Income is 55.50% of the errors quality control finds, and 56.98% of errors are caused by the agency, not the household (FNS QC report, FY2023). States already run second-party reviews before certification (FNS payment accuracy tips). Second Read runs that review through the rules engine.
+From fiscal year 2028, a state pays part of its SNAP benefit costs based on its payment error rate: 5% at 6% to under 8%, 10% at 8% to under 10%, and 15% at 10% or more (7 U.S.C. 2013(a)(2), as amended by P.L. 119-21). The national error rate for FY2025 was 10.62% (USDA). Income is 55.50% of the errors quality control finds, and the agency, not the household, caused 56.98% of the error variances (FNS QC report, FY2023). States already run second-party reviews before certification (FNS payment accuracy tips). Second Read runs that review through the rules engine.
 
 ## How it works
 
@@ -47,7 +47,7 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 Claim: the engine reproduces published hand-worked budgets.
 Evidence type: Back-test on public data (Missouri SNAP manual worked examples and the FNS SNAP eligibility page example, FY2027), not real users.
 Data: Missouri Family Support Division, "Manually calculating a SNAP budget", Examples 1 to 4; FNS "SNAP Eligibility" page, Tables 2, 3 and 5. 5 examples.
-Result: all 4 Missouri allotments match exactly ($1,023, $971, $562, $691). The FNS example matches every step except the page's $217 standard deduction for 4 people; the FY2027 figure is $229 (FNS COLA memo, and the Missouri manual's own table), which moves net income from $1,056.50 to $1,039.
+Result: all 4 Missouri allotments match exactly ($1,023, $971, $562, $691). The FNS example matches every step except the page's $217 standard deduction for 4 people; the FY2027 figure is $229 (FNS FY2027 COLA table, and the Missouri manual's own table), which moves net income from $1,056.50 to $1,039.
 Rerun: `.venv/bin/python -I tests/test_engine.py`. Limits: 5 examples; one state manual.
 
 Claim: Second Read finds the planted budget error more often than the same model reviewing alone, with fewer false alarms.
