@@ -18,6 +18,25 @@
   }
  },
  {
+  "id": "es-tx",
+  "title": "3-person household, TX, note in Spanish: biweekly pay converted \u00d72",
+  "note": "Entrevista de recertificaci\u00f3n, Texas, mes de beneficio diciembre 2026. Jefa de hogar: Guadalupe, 41 a\u00f1os. Vive con sus hijos Mateo (12) y Luc\u00eda (8). Guadalupe trabaja en un restaurante y le pagan cada dos semanas, $812.40 brutos por cheque. Paga renta de $875 al mes y paga la calefacci\u00f3n aparte. Guarder\u00eda para Luc\u00eda: $300 al mes.",
+  "worker": {
+   "earned_income": 1624.8,
+   "unearned_income": 0.0,
+   "gross_income": 1624.8,
+   "earned_income_deduction": 324.96,
+   "standard_deduction": 217.0,
+   "dependent_care_deduction": 300.0,
+   "child_support_deduction": 0.0,
+   "medical_deduction": 0.0,
+   "utility_allowance": 445.0,
+   "excess_shelter_deduction": 769.0,
+   "net_income": 14.0,
+   "allotment": 803.0
+  }
+ },
+ {
   "id": "case-7",
   "title": "6-person household, PA: Earned income deduction left out",
   "note": "Recert interview for Sam, 24, in PA, benefit month 2026-12. Household also includes Leo (9), Mia (3), Eli (11), Leo (2), Ava (6). Sam is paid biweekly, gross $413.54 per paycheck. Sam gets SSDI of $1290.00 a month. Sam is disabled. Sam pays $95.00 a month out of pocket for prescriptions and copays. Rent is $1100.00 a month. They pay their own heating bill. Child care costs $400.00 a month so the parent can work.",

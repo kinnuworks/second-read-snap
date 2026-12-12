@@ -54,3 +54,13 @@ test("recent stubs from one job: averaged", async ({ request }) => {
   const { h } = await extract(request, "MO, Dec 2026. Paul, 52, lives alone. Works at one job, the warehouse, paid weekly; his last four stubs were $300, $320, $280 and $300 gross. Rent $650, pays own heat.");
   expect(allPay(h)).toEqual([{ amount: 300, frequency: "weekly" }]);
 });
+
+test("Spanish note", async ({ request }) => {
+  const { h } = await extract(request, "Entrevista de recertificación, Texas, mes de beneficio diciembre 2026. Jefa de hogar: Guadalupe, 41 años. Vive con sus hijos Mateo (12) y Lucía (8). Guadalupe trabaja en un restaurante y le pagan cada dos semanas, $812.40 brutos por cheque. Paga renta de $875 al mes y paga la calefacción aparte. Guardería para Lucía: $300 al mes.");
+  expect(h.state).toBe("TX");
+  expect(h.members).toHaveLength(3);
+  expect(allPay(h)).toEqual([{ amount: 812.4, frequency: "biweekly" }]);
+  expect(h.rent_monthly).toBe(875);
+  expect(h.heating_cooling).toBe(true);
+  expect(h.dependent_care_monthly).toBe(300);
+});

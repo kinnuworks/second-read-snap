@@ -36,3 +36,11 @@ test("cost-share panel: the state's error rate, its FY2028 share and the source"
   await expect(panel).toContainText("$2,400 a year");
   await expect(panel.getByRole("link", { name: /CBPP/ })).toHaveAttribute("href", /cbpp\.org/);
 });
+
+test("Spanish note sample: catches the biweekly conversion", async ({ page }) => {
+  await page.goto("/?sample=es-tx");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("verdict")).toContainText("Overpaid by $29.00 a month", { timeout: 300_000 });
+  await expect(page.getByTestId("root")).toContainText("Earned income");
+  await expect(page.getByTestId("root")).toContainText("2.15");
+});
