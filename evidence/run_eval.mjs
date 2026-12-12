@@ -1,13 +1,14 @@
 // Runs Set B through Second Read end to end and through the same AI model alone (the baseline).
 // Usage: node --env-file=.env.local evidence/run_eval.mjs evidence/cases-test.json evidence/results-test
-// Needs the app running (E2E_URL or http://localhost:3048): each case goes through POST /api/check,
+// Needs the app running (E2E_URL or http://localhost:3000): each case goes through POST /api/check,
 // the same path the live app uses (model extraction, engine in a sandbox, comparison).
 import Anthropic from "@anthropic-ai/sdk";
+import { firstJsonObject } from "../src/lib/json.ts";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const [casesFile, outDir] = process.argv.slice(2);
-const BASE = process.env.E2E_URL ?? "http://localhost:3048";
+const BASE = process.env.E2E_URL ?? "http://localhost:3000";
 const MODEL = process.env.EXTRACT_MODEL ?? "claude-sonnet-5-5";
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 4);
 const LABELS = {
@@ -48,9 +49,12 @@ async function ours(c) {
 async function baseline(c) {
   const budget = Object.keys(LABELS).filter((k) => c.worker[k] != null).map((k) => `${k}: ${LABELS[k]} = ${c.worker[k]}`).join("\n");
   const text = await model(template.replace("{{BUDGET}}", budget).replace("{{NOTE}}", c.note));
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) return { status: "no_json", raw: text.slice(0, 300) };
-  const a = JSON.parse(m[0]);
+  let a;
+  try {
+    a = firstJsonObject(text);
+  } catch {
+    return { status: "no_json", raw: text.slice(0, 300) };
+  }
   return { status: "checked", line: a.verdict === "error" ? a.wrong_line : null, flagged: a.verdict === "error", reason: a.reason };
 }
 

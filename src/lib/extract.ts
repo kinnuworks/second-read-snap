@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { firstJsonObject } from "./json";
 import type { Household } from "./types";
 
 /**
@@ -71,9 +72,7 @@ export async function extractHousehold(note: string, defaultMonth: string): Prom
   }
   if (!msg) throw new Error(`the model call failed: ${(lastError as Error)?.message ?? "unknown"}`);
   const text = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new Error("the model returned no JSON for the case note");
-  const parsed = JSON.parse(match[0]) as Household & { missing?: string[] };
+  const parsed = firstJsonObject(text) as Household & { missing?: string[] };
   const missing = parsed.missing ?? [];
   delete (parsed as { missing?: string[] }).missing;
   return { household: parsed, missing, model: EXTRACT_MODEL };

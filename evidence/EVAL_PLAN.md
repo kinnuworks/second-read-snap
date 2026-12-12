@@ -55,4 +55,5 @@ Then one card per claim:
 Then a short limits paragraph, in numbers: zero real users, the interval, the data's years, and the next real test, with the metric and threshold that would change the conclusion.
 
 ## Changes after the first run
-<None yet. Each change: the date, what changed, and why.>
+- 13 Dec 2026, before any test-slice run. Generator (commit 843c678): added the "child support not deducted" error type this plan lists, and made every fourth seed a correct budget so the test slice has exactly 150 error cases and 50 correct ones, as written above. Why: the first generator missed both. Only the building slice (seeds 0-49) had been run.
+- 13 Dec 2026, before any test-slice run. Generator: household members get distinct first names. Why: on the building slice, seed 38's note named two different people "Tom", so whose pay was whose could not be read from the note. Real case notes tell household members apart. The test slice was regenerated from the same seeds with this change and had not been evaluated before it.

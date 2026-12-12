@@ -55,10 +55,13 @@ def household(rng, month):
     ed = rng.random() < 0.25
     adults = 1 if size == 1 or rng.random() < 0.6 else 2
     members = []
+    # Distinct first names, so the case note always says whose income is whose.
+    adult_names = rng.sample(NAMES, 2)
+    kid_names = rng.sample(KIDS, 5)
     for i in range(size):
         if i < adults:
             age = rng.randint(62, 80) if (ed and i == 0 and rng.random() < 0.5) else rng.randint(21, 58)
-            m = {"id": rng.choice(NAMES) + ("" if i == 0 else f"_{i}"), "age": age}
+            m = {"id": adult_names[i] + ("" if i == 0 else f"_{i}"), "age": age}
             if ed and i == 0 and age < 60:
                 m["disabled"] = True
                 m["social_security_monthly"] = rng.choice([780, 943, 1120, 1290])
@@ -76,7 +79,7 @@ def household(rng, month):
                 if rng.random() < 0.6:
                     m["medical_monthly"] = rng.choice([60, 95, 140, 220])
         else:
-            m = {"id": rng.choice(KIDS) + f"_{i}", "age": rng.randint(0, 16)}
+            m = {"id": kid_names[i - adults] + f"_{i}", "age": rng.randint(0, 16)}
         members.append(m)
     kids_young = any(m["age"] < 13 for m in members[adults:])
     return {
