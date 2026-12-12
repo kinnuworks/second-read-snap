@@ -44,3 +44,11 @@ test("Spanish note sample: catches the biweekly conversion", async ({ page }) =>
   await expect(page.getByTestId("root")).toContainText("Earned income");
   await expect(page.getByTestId("root")).toContainText("2.15");
 });
+
+// Local mode (the local server sets BOXLITE_ROOTFS): the engine image boots with outbound network off,
+// checked from inside the box. check.sh runs against the local server, so this always runs there.
+test("local mode: outbound network off, checked", async ({ page }) => {
+  await page.goto("/?sample=case-0");
+  await page.getByTestId("run").click();
+  await expect(page.getByTestId("sandbox")).toContainText("outbound network off", { timeout: 300_000 });
+});

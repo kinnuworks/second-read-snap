@@ -48,7 +48,7 @@ export async function POST(req: Request) {
         missing: run.result.missing ?? [],
         household,
         extraction,
-        sandbox: { backend: run.backend, id: run.sandbox_id, provider: run.provider, seconds: run.seconds },
+        sandbox: { backend: run.backend, id: run.sandbox_id, provider: run.provider, network: run.network, seconds: run.seconds },
         seconds: (Date.now() - started) / 1000,
       });
     }
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
       extraction,
       engine: run.result,
       comparison,
-      sandbox: { backend: run.backend, id: run.sandbox_id, provider: run.provider, seconds: run.seconds },
+      sandbox: { backend: run.backend, id: run.sandbox_id, provider: run.provider, network: run.network, seconds: run.seconds },
       seconds: (Date.now() - started) / 1000,
     });
   } catch (e) {

@@ -90,15 +90,25 @@ async function runCase(exec: Exec, h: Household): Promise<EngineResult> {
 // ---------- BoxLite: a local microVM on this machine (local mode) ----------
 
 type BoxLike = { exec(cmd: string, ...args: string[]): Promise<ExecResult>; id: string };
-let boxPromise: Promise<{ box: BoxLike; exec: Exec }> | null = null;
+let boxPromise: Promise<{ box: BoxLike; exec: Exec; network: string }> | null = null;
+
+// Local mode with no network: BOXLITE_ROOTFS points at the engine image (engine/Dockerfile,
+// as an OCI layout), so nothing is installed at run time and the box's outbound network is off.
+const OFFLINE_ROOTFS = process.env.BOXLITE_ROOTFS;
+const EGRESS_PROBE = `python -c "import socket; socket.create_connection(('1.1.1.1', 443), 3)" 2>/dev/null && echo REACHED || echo BLOCKED`;
 
 async function boxlite() {
   if (!boxPromise) {
     boxPromise = (async () => {
       const { SimpleBox } = await import("@boxlite-ai/boxlite");
       const box = new SimpleBox({
-        name: "second-read-engine-2222",
-        image: "python:3.12-slim",
+        ...(OFFLINE_ROOTFS
+          ? {
+              name: "second-read-engine-offline",
+              rootfsPath: OFFLINE_ROOTFS,
+              network: { outbound: { mode: "disabled" as const }, inbound: { mode: "disabled" as const } },
+            }
+          : { name: "second-read-engine-2222", image: "python:3.12-slim" }),
         memoryMib: 4096,
         diskSizeGb: 8,
         reuseExisting: true,
@@ -107,7 +117,12 @@ async function boxlite() {
         detach: true,
       }) as unknown as BoxLike;
       const exec: Exec = (c) => box.exec("sh", "-c", c);
-      return { box, exec };
+      // Check the network setting from inside the box instead of trusting the option.
+      const probe = await exec(EGRESS_PROBE, 30);
+      const reached = probe.stdout.includes("REACHED");
+      if (OFFLINE_ROOTFS && reached) throw new SandboxError("local mode: the box reached the internet with outbound network set to off");
+      const network = reached ? "outbound network on" : "outbound network off (checked: a connection from inside the box to 1.1.1.1:443 failed)";
+      return { box, exec, network };
     })().catch((e) => {
       boxPromise = null;
       throw e;
@@ -118,10 +133,10 @@ async function boxlite() {
 
 async function runBoxlite(h: Household): Promise<SandboxRun> {
   const t = Date.now();
-  const { box, exec } = await boxlite();
+  const { box, exec, network } = await boxlite();
   await ensureWorker(exec, "BoxLite");
   const result = await runCase(exec, h);
-  return { backend: "boxlite", sandbox_id: box.id, provider: "BoxLite microVM (local)", seconds: (Date.now() - t) / 1000, result };
+  return { backend: "boxlite", sandbox_id: box.id, provider: "BoxLite microVM (local)", network, seconds: (Date.now() - t) / 1000, result };
 }
 
 // ---------- Sandcovery: a cloud sandbox routed across providers ----------

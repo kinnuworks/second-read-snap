@@ -69,6 +69,7 @@ export interface SandboxRun {
   backend: string;
   sandbox_id: string;
   provider?: string;
+  network?: string;
   seconds: number;
   result: EngineResult;
 }

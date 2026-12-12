@@ -31,7 +31,7 @@ interface CheckResponse {
   extraction?: { missing: string[]; model: string } | null;
   engine?: EngineResult;
   comparison?: { findings: Finding[]; allotment_difference: number | null; direction: string };
-  sandbox?: { backend: string; id: string; provider?: string; seconds: number };
+  sandbox?: { backend: string; id: string; provider?: string; network?: string; seconds: number };
   seconds?: number;
 }
 
@@ -202,7 +202,7 @@ export default function Home() {
               ))}
               <p data-testid="sandbox">
                 Computed by {res.engine?.engine?.name} {res.engine?.engine?.version} in {res.sandbox?.provider ?? res.sandbox?.backend} sandbox {res.sandbox?.id} in{" "}
-                {res.sandbox?.seconds.toFixed(1)} s. {res.engine?.conversion}.
+                {res.sandbox?.seconds.toFixed(1)} s{res.sandbox?.network ? `, ${res.sandbox.network}` : ""}. {res.engine?.conversion}.
               </p>
               {res.extraction?.missing?.length ? (
                 <p>Also not in the note (not needed for this budget, worth confirming): {res.extraction.missing.join("; ")}</p>
