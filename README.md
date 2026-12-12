@@ -2,6 +2,8 @@
 
 Second Read rechecks a caseworker's SNAP budget against the federal and state rules before a supervisor approves it, and points to the first line that's wrong, with the rule and the dollars.
 
+On 200 held-out synthetic cases it found all 150 planted errors with 0 false alarms in 50 correct budgets; the same AI model reviewing alone found 107 and raised 30 false alarms (back-test on seeded synthetic cases, not real users; details under Evidence).
+
 An AI model only reads the case note. The budget is computed by PolicyEngine-US, an open-source rules engine, inside a sandbox (a Sandcovery cloud sandbox, or a BoxLite microVM on the agency's own machine with outbound network off), so every number comes from code that runs the rules.
 
 ![Second Read catching a second job left out of a budget](docs/core-loop.gif)
@@ -18,6 +20,15 @@ Live demo: the link goes here once the cloud sandbox is connected (see "What doe
 ## Why states need it before FY2028
 
 From fiscal year 2028, a state pays part of its SNAP benefit costs based on its payment error rate: 5% at 6% to under 8%, 10% at 8% to under 10%, and 15% at 10% or more (7 U.S.C. 2013(a)(2), as amended by P.L. 119-21). The national error rate for FY2025 was 10.62% (USDA). Income is 55.50% of the errors quality control finds, and the agency, not the household, caused 56.98% of the error variances (FNS QC report, FY2023). States already run second-party reviews before certification (FNS payment accuracy tips). Second Read runs that review through the rules engine.
+
+## Who pays for it, and how it gets adopted
+
+The buyers are the 53 state and territory SNAP agencies, specifically their quality control and payment accuracy units, and the companies that build and run state eligibility systems. On FY2025 error rates, CBPP estimates the cost share would move roughly $9 billion a year from the federal government to state budgets in FY2028 (CBPP, 23 Jul 2026). Each budget error a supervisor catches before certification is one that quality control can't count against the state later.
+
+- How it's sold: a yearly licence per state agency, with the local mode (BoxLite, network off) for agencies whose security rules keep case data in-house, and the hosted mode (Sandcovery) for counties and pilots.
+- How it gets adopted: first, a state QC unit runs it over its own sample of already-reviewed cases. The test passes if it finds at least 90% of the variances QC found, with at most 5% false alarms. Next it goes to supervisors' second-party reviews of new workers' cases, which states already do before certification (FNS payment accuracy tips). After that comes an API for eligibility-system vendors, so the check runs when a worker saves a budget.
+- What exists today: states use error-proofing tools that let supervisors review cases before certification, and pre-certification review tools (FNS). Those tools route a case to a reviewer; the reviewer still does the arithmetic by hand. Second Read redoes that arithmetic with a rules engine and points to the line. An AI model reviewing on its own misses more and raises more false alarms (see Evidence).
+- Next: the Wellknown listing so other agents can call the check, more states' published standards checked against their manuals, and a held-out test on real redacted case files with a state partner.
 
 ## How it works
 

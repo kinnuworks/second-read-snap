@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import replay from "@/lib/replay.json";
 import { useEffect, useMemo, useState } from "react";
 import samples from "@/lib/samples.json";
 import type { EngineResult, Finding } from "@/lib/types";
@@ -44,6 +45,8 @@ interface CheckResponse {
 }
 
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const headline = replay.runs[replay.runs.length - 1];
 
 export default function Home() {
   const list = samples as Sample[];
@@ -98,7 +101,8 @@ export default function Home() {
     // Reads ?sample= once on load; the URL isn't known during server render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (s) load(s);
-    if (q.get("run") === "1") setTimeout(() => document.getElementById("run")?.click(), 50);
+    // A plain visit runs the first sample at once, so the first screen shows a real result, not an empty form.
+    if (q.get("run") === "1" || window.location.search === "") setTimeout(() => document.getElementById("run")?.click(), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -111,6 +115,12 @@ export default function Home() {
       <p style={{ marginTop: 0 }}>
         Every SNAP budget, rechecked by the rules before it&apos;s approved.{" "}
         <Link href="/replay">Test results: how often it finds a planted error in 400 held-out cases</Link>
+      </p>
+      <p data-testid="headline" style={{ marginTop: 0 }}>
+        On the latest held-out test it found {headline.summary.ours_detection.replace("/", " of ")} planted budget errors with{" "}
+        {headline.summary.ours_false_alarms.split("/")[0]} false alarms in {headline.summary.clean_cases} correct budgets; the same AI model reviewing on
+        its own found {headline.summary.base_detection.replace("/", " of ")} and raised {headline.summary.base_false_alarms.split("/")[0]} false alarms.
+        Back-test on seeded synthetic cases, not real users.
       </p>
 
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>

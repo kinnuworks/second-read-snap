@@ -60,3 +60,12 @@ test("pay stub sample: net pay used instead of gross", async ({ page }) => {
   await expect(page.getByTestId("verdict")).toContainText("Overpaid by $55.00 a month", { timeout: 300_000 });
   await expect(page.getByTestId("root")).toContainText("Earned income");
 });
+
+// v1 judging: the app screenshot showed only the empty form. The first screen now runs the first sample on arrival
+// and states the held-out result with its label.
+test("first screen: runs the first sample on arrival and shows the tested result", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("headline")).toContainText("150 of 150");
+  await expect(page.getByTestId("headline")).toContainText("not real users");
+  await expect(page.getByTestId("verdict")).toContainText("Overpaid by $200.00 a month", { timeout: 300_000 });
+});
