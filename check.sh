@@ -14,6 +14,7 @@ npx tsc --noEmit -p .
 npx eslint src e2e tests
 echo "== engine vs published worked examples (Missouri), and refusal to guess"
 "$PY" -I tests/test_engine.py
+"$PY" -I tests/test_serve.py
 echo "== comparison on seeded planted-error cases (building slice)"
 node --test tests/diff.test.ts > .kit/logs/check-diff.log 2>&1 || { tail -40 .kit/logs/check-diff.log; exit 1; }
 grep -E "^ℹ (pass|fail)" .kit/logs/check-diff.log

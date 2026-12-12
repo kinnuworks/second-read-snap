@@ -11,6 +11,7 @@ const LINES: [string, string][] = [
   ["earned_income_deduction", "20% earned income deduction"],
   ["standard_deduction", "Standard deduction"],
   ["dependent_care_deduction", "Dependent care deduction"],
+  ["child_support_deduction", "Child support deduction"],
   ["medical_deduction", "Excess medical deduction"],
   ["utility_allowance", "Utility allowance"],
   ["excess_shelter_deduction", "Excess shelter deduction"],

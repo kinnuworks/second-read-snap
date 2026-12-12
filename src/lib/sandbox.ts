@@ -30,8 +30,20 @@ function engineBundle() {
   return { files, hash, dir: `/opt/sr/${hash}`, queue: `/tmp/sr/q-${hash}` };
 }
 
+// One setup at a time per sandbox: concurrent first requests wait for the same worker
+// instead of each starting their own.
+const setups = new Map<string, Promise<void>>();
+function ensureWorker(exec: Exec, where: string): Promise<void> {
+  let p = setups.get(where);
+  if (!p) {
+    p = startWorker(exec, where).finally(() => setups.delete(where));
+    setups.set(where, p);
+  }
+  return p;
+}
+
 /** Installs the engine if needed, writes this version's files and starts its worker; returns once it is loaded. */
-async function ensureWorker(exec: Exec, where: string): Promise<void> {
+async function startWorker(exec: Exec, where: string): Promise<void> {
   const b = engineBundle();
   const alive = `[ -e ${b.queue}/READY ] && kill -0 $(cat ${b.queue}/READY) 2>/dev/null`;
   const up = await exec(`${alive} && echo UP || echo DOWN`, 30);
@@ -44,7 +56,7 @@ async function ensureWorker(exec: Exec, where: string): Promise<void> {
   }
   const write = b.files.map(([n, c]) => `echo ${b64(c)} | base64 -d > ${b.dir}/${n}`).join(" && ");
   const start = await exec(
-    `mkdir -p ${b.dir} && ${write} && rm -rf ${b.queue} && mkdir -p ${b.queue} && ` +
+    `(pkill -f '/opt/sr/.*/serve.py' || true) && mkdir -p ${b.dir} && ${write} && rm -rf ${b.queue} && mkdir -p ${b.queue} && ` +
       `(nohup setsid python ${b.dir}/serve.py ${b.queue} > ${b.queue}.log 2>&1 < /dev/null &) && ` +
       `for i in $(seq 480); do [ -e ${b.queue}/READY ] && break; sleep 0.5; done; ` +
       `[ -e ${b.queue}/READY ] && echo READY || (tail -20 ${b.queue}.log; exit 1)`,

@@ -25,7 +25,12 @@ while True:
         time.sleep(0.05)
         continue
     for n in names:
-        p = os.path.join(QUEUE, n)
+        src = os.path.join(QUEUE, n)
+        p = src[:-5] + ".work"
+        try:
+            os.rename(src, p)  # claim the case; if another worker got it first, skip it
+        except FileNotFoundError:
+            continue
         try:
             case = json.load(open(p))
             os.remove(p)
