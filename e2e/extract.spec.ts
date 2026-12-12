@@ -44,3 +44,13 @@ test("rent not stated: won't guess", async ({ request }) => {
   expect(status).toBe("missing_facts");
   expect(missing.join(" ")).toMatch(/rent/);
 });
+
+test("two paychecks listed with no job named: both counted, not averaged", async ({ request }) => {
+  const { h } = await extract(request, "Recert interview for Aisha, 44, in FL, benefit month 2026-12. Household also includes Eli (16). Aisha is paid weekly, gross $244.91 per paycheck. Aisha is paid weekly, gross $186.18 per paycheck. Rent is $1100.00 a month. They pay their own heating bill.");
+  expect(allPay(h).map((s) => s.amount).sort()).toEqual([186.18, 244.91]);
+});
+
+test("recent stubs from one job: averaged", async ({ request }) => {
+  const { h } = await extract(request, "MO, Dec 2026. Paul, 52, lives alone. Works at one job, the warehouse, paid weekly; his last four stubs were $300, $320, $280 and $300 gross. Rent $650, pays own heat.");
+  expect(allPay(h)).toEqual([{ amount: 300, frequency: "weekly" }]);
+});

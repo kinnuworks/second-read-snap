@@ -36,7 +36,8 @@ Extract the household facts from the note below into this JSON shape:
 ${SCHEMA}
 
 Rules:
-- Copy amounts exactly as the note states them. Do not convert pay to monthly; give each paycheck amount and its pay frequency. If several different paycheck amounts are listed for the same job, give their average.
+- Copy amounts exactly as the note states them. Do not convert pay to monthly; give each paycheck amount and its pay frequency.
+- Each separately stated pay line is its own income source: list every one in "earned_income", even for the same person and the same frequency. Average amounts only when the note says they are recent paychecks from ONE job (for example "last four stubs were ..."); then give one source with the average.
 - If a fact is not in the note, use null and add it to "missing". Never guess.
 - If the note gives no benefit month, use "${month}".
 - Answer with the JSON only.
@@ -58,7 +59,7 @@ export async function extractHousehold(note: string, defaultMonth: string): Prom
   let lastError: unknown = null;
   for (const apiKey of keys) {
     try {
-      msg = await new Anthropic({ apiKey }).messages.create({
+      msg = await new Anthropic({ apiKey, maxRetries: 6 }).messages.create({
         model: EXTRACT_MODEL,
         max_tokens: 4000,
         messages: [{ role: "user", content: PROMPT(note, defaultMonth) }],

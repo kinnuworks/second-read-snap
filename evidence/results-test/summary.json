@@ -1,0 +1,18 @@
+{
+ "cases": 200,
+ "error_cases": 150,
+ "clean_cases": 50,
+ "model": "an AI model (same for both)",
+ "ours_detection": "146/150",
+ "ours_detection_interval": "146 of 150 = 97.3% (95% Wilson interval 93.3% to 99.0%)",
+ "base_detection": "106/150",
+ "base_detection_interval": "106 of 150 = 70.7% (95% Wilson interval 62.9% to 77.4%)",
+ "detection_difference_interval": "mean ours_hit - mean base_hit = 0.2667 (paired, n=150 rows; 95% bootstrap interval 0.1933 to 0.34; 10000 draws, seed 7)",
+ "ours_false_alarms": "3/50",
+ "ours_false_alarm_interval": "3 of 50 = 6.0% (95% Wilson interval 2.1% to 16.2%)",
+ "base_false_alarms": "21/50",
+ "base_false_alarm_interval": "21 of 50 = 42.0% (95% Wilson interval 29.4% to 55.8%)",
+ "ours_abstained": 0,
+ "ours_errors": 3,
+ "base_errors": 0
+}
