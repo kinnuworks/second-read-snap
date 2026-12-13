@@ -1,0 +1,72 @@
+{
+  "source": "Missouri Family Support Division, Manually calculating a SNAP budget, Examples 1-4 (FY2027 figures)",
+  "allotments_exact": 4,
+  "allotments": 4,
+  "lines_within_1": 9,
+  "lines": 9,
+  "rows": [
+    {
+      "example": "MO1",
+      "line": "allotment",
+      "manual": 1023,
+      "engine": 1023.0,
+      "within_1": true
+    },
+    {
+      "example": "MO2",
+      "line": "allotment",
+      "manual": 971,
+      "engine": 971.0,
+      "within_1": true
+    },
+    {
+      "example": "MO3",
+      "line": "allotment",
+      "manual": 562,
+      "engine": 562.0,
+      "within_1": true
+    },
+    {
+      "example": "MO3",
+      "line": "medical_deduction",
+      "manual": 135,
+      "engine": 135.0,
+      "within_1": true
+    },
+    {
+      "example": "MO3",
+      "line": "excess_shelter_deduction",
+      "manual": 806,
+      "engine": 806.0,
+      "within_1": true
+    },
+    {
+      "example": "MO4",
+      "line": "medical_deduction",
+      "manual": 215,
+      "engine": 215.0,
+      "within_1": true
+    },
+    {
+      "example": "MO4",
+      "line": "excess_shelter_deduction",
+      "manual": 205.66,
+      "engine": 205.66,
+      "within_1": true
+    },
+    {
+      "example": "MO4",
+      "line": "net_income",
+      "manual": 390,
+      "engine": 390.0,
+      "within_1": true
+    },
+    {
+      "example": "MO4",
+      "line": "allotment",
+      "manual": 691,
+      "engine": 691.0,
+      "within_1": true
+    }
+  ]
+}

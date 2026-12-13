@@ -61,7 +61,7 @@ Claim: the engine reproduces published hand-worked budgets.
 Evidence type: Back-test on public data (Missouri SNAP manual worked examples and the FNS SNAP eligibility page example, FY2027), not real users.
 Data: Missouri Family Support Division, "Manually calculating a SNAP budget", Examples 1 to 4; FNS "SNAP Eligibility" page, Tables 2, 3 and 5. 5 examples.
 Result: all 4 Missouri allotments match exactly ($1,023, $971, $562, $691). The FNS example matches every step except the page's $217 standard deduction for 4 people; the FY2027 figure is $229 (FNS FY2027 COLA table, and the Missouri manual's own table), which moves net income from $1,056.50 to $1,039.
-Rerun: `.venv/bin/python -I tests/test_engine.py`. Limits: 5 examples; one state manual.
+Rerun: `.venv/bin/python -I evidence/public_examples.py` (writes [evidence/results-public/missouri.json](evidence/results-public/missouri.json), every checked line with the manual's figure and ours) and `.venv/bin/python -I tests/test_engine.py` (the FNS example). Limits: 5 examples; one state manual.
 
 Claim: Second Read finds the planted budget error more often than the same model reviewing alone, with fewer false alarms.
 Evidence type: Back-test on seeded synthetic cases (generator in `evidence/`, error types from the FNS QC report), not real users.
