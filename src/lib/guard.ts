@@ -71,7 +71,9 @@ export function checkWorker(w: unknown): string | null {
     if (!known.has(k)) return `unknown budget line ${k}`;
     if (v === null || v === undefined) continue;
     if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) > MAX_MONEY) return `budget line ${k} must be a number`;
+    if (v < 0) return `budget line ${k} can't be negative`;
   }
+  if (typeof w.allotment !== "number") return "the caseworker's budget needs its monthly allotment";
   return null;
 }
 

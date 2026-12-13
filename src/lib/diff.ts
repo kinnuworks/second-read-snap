@@ -18,6 +18,8 @@ export const WORKER_LINES = [
 
 /** Rounding tolerance: net income is rounded to the dollar, so one dollar is not an error. */
 export const TOLERANCE = 1;
+/** An allotment above the household's maximum can't be right, so the $1 rounding allowance doesn't apply there. */
+const overMax = (key: string, w: number, max: number | undefined) => key === "allotment" && max != null && w > max;
 
 const FACTORS: Record<string, number> = { weekly: 4.3, biweekly: 2.15, semimonthly: 2, monthly: 1 };
 const COMMON_WRONG: Record<string, number[]> = { weekly: [4, 4.33], biweekly: [2, 2.17], semimonthly: [2.15], monthly: [] };
@@ -71,7 +73,7 @@ export function compare(h: Household, worker: WorkerBudget, run: EngineResult): 
     const line = byKey.get(key);
     if (w == null || !line) continue;
     const d = Math.round((w - line.value) * 100) / 100;
-    if (Math.abs(d) > TOLERANCE) {
+    if (Math.abs(d) > TOLERANCE || (d !== 0 && overMax(key, w, byKey.get("max_allotment")?.value))) {
       findings.push({
         key,
         label: line.label,
@@ -95,6 +97,6 @@ export function compare(h: Household, worker: WorkerBudget, run: EngineResult): 
   return {
     findings,
     allotment_difference: diff,
-    direction: Math.abs(diff) <= TOLERANCE ? "correct" : diff > 0 ? "overpaid" : "underpaid",
+    direction: Math.abs(diff) <= TOLERANCE && !overMax("allotment", wa, byKey.get("max_allotment")?.value) ? "correct" : diff > 0 ? "overpaid" : "underpaid",
   };
 }
