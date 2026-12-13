@@ -43,3 +43,12 @@ test("a zero on an income, net income or allotment line isn't called a deduction
   }
   assert.match(explain("dependent_care_deduction", 0, 200, h), /deduction was left out/);
 });
+
+test("an allotment off by $1 is a finding: allotments are whole dollars, so they must match exactly", () => {
+  const c = cases.find((x) => !x.error)!;
+  const ea = c.engine.lines.find((l) => l.key === "allotment")!.value;
+  const r = compare(c.household, { ...c.worker, allotment: ea + 1 }, c.engine);
+  assert.equal(r.direction, "overpaid");
+  assert.equal(r.allotment_difference, 1);
+  assert.ok(r.findings.some((f) => f.key === "allotment"));
+});

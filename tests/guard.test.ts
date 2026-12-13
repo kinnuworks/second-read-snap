@@ -56,3 +56,14 @@ test("the rate limiter allows a burst up to the limit, then refuses until the wi
   assert.equal(rl.take("5.6.7.8", 3), true);
   assert.equal(rl.take("1.2.3.4", 60_001), true);
 });
+
+test("a budget with no allotment is refused: there is nothing to compare", () => {
+  assert.match(checkWorker({}) ?? "", /allotment/);
+  assert.match(checkWorker({ earned_income: 900 }) ?? "", /allotment/);
+});
+
+test("a negative budget line is refused", () => {
+  assert.match(checkWorker({ allotment: -5 }) ?? "", /negative/);
+  assert.match(checkWorker({ allotment: 400, earned_income: -1 }) ?? "", /negative/);
+  assert.equal(checkWorker({ allotment: 400, earned_income: 0 }), null);
+});
