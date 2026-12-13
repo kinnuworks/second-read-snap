@@ -3,6 +3,7 @@ import { extractHousehold, type StubImage } from "@/lib/extract";
 import { runEngine, SandboxError } from "@/lib/sandbox";
 import type { WorkerBudget } from "@/lib/types";
 import { checkHousehold, checkWorker, RateLimiter } from "@/lib/guard";
+export { callerKey } from "@/lib/guard";
 import { randomUUID } from "node:crypto";
 
 const DEFAULT_MONTH = "2026-12";
@@ -13,18 +14,9 @@ const DEFAULT_MONTH = "2026-12";
 const perMinute = new RateLimiter(Number(process.env.RATE_PER_MIN ?? 40), 60_000);
 const perDay = new RateLimiter(Number(process.env.RATE_PER_DAY ?? 400), 86_400_000);
 
-export function callerKey(req: Request): string {
-  return (
-    req.headers.get("cf-connecting-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-    req.headers.get("x-real-ip") ||
-    "local"
-  );
-}
-
 /** False when this caller has used up its checks for the minute or the day. */
 export function allowCheck(caller: string): boolean {
-  return caller === "local" || (perMinute.take(caller) && perDay.take(caller));
+  return perMinute.take(caller) && perDay.take(caller);
 }
 
 export interface CheckRequest {

@@ -77,6 +77,15 @@ export function checkWorker(w: unknown): string | null {
   return null;
 }
 
+/**
+ * Who is calling, for the rate limits. Only Cloudflare's cf-connecting-ip is trusted: Cloudflare sets it
+ * on every request through the tunnel and a client can't override it. X-Forwarded-For and X-Real-IP are
+ * set by the client, so they're ignored, and every caller without Cloudflare's header shares one limited key.
+ */
+export function callerKey(req: Request): string {
+  return req.headers.get("cf-connecting-ip")?.trim() || "direct";
+}
+
 /** A fixed-window counter per caller. Per server instance, so on a host with many instances it is a soft limit. */
 export class RateLimiter {
   private hits = new Map<string, { start: number; n: number }>();
