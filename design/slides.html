@@ -37,6 +37,14 @@
   .flow div { padding: 28px 28px 0 0; font-size: 30px; line-height: 1.35; border-right: 1px solid var(--rule); }
   .flow div b { display: block; font-weight: 500; margin-bottom: 10px; }
   .flow div:nth-child(3) b { color: var(--pen); }
+  .cmp { width: 100%; border-collapse: collapse; border-top: 1px solid #000; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 18px 32px 18px 0; border-bottom: 1px solid var(--rule); font-size: 26px; line-height: 1.35; }
+  .cmp th { font-size: 22px; font-weight: 500; color: var(--ink-3); }
+  .cmp td:first-child { width: 360px; font-weight: 500; }
+  .cmp tr.us { outline: 3px solid var(--pen); outline-offset: -2px; }
+  .cmp tr.us td { border-bottom: 0; }
+  .cmp tr.us td:first-child { padding-left: 16px; }
+  .s .src { font-size: 18px; color: var(--ink-3); max-width: none; margin-top: auto; margin-bottom: 36px; padding-right: 80px; }
 </style>
 </head>
 <body>
@@ -125,10 +133,25 @@
   <h2>Who buys it</h2>
   <ul>
     <li>State SNAP agencies' quality control and payment-accuracy units.</li>
-    <li>The eligibility-system vendors that serve them.</li>
+    <li>The eligibility-system vendors that serve them. They can call it today as an MCP tool at /api/mcp (tool second_read).</li>
   </ul>
   <p class="small">Live demo and code: links on the submission page.</p>
   <span class="brand">Second Read<span class="stop">.</span></span><span class="n">8</span>
+</section>
+
+<section class="s">
+  <h2>How it compares</h2>
+  <table class="cmp">
+    <tr><th>Who</th><th>What it does, in its own words</th></tr>
+    <tr><td>SAS (Nevada)</td><td>"monthly risk scoring for which determinations are most likely to be in error"</td></tr>
+    <tr><td>Deloitte</td><td>Screens that "build error profiles and prompt staff to review flagged cases"</td></tr>
+    <tr><td>Michigan MiCARA (Google Vertex AI)</td><td>Flags possible errors before approval; how often it flags a case wrongly isn't disclosed</td></tr>
+    <tr><td>State risk-assessment tools</td><td>Kansas's and Missouri's "were not effective at identifying cases with errors" (FNS study)</td></tr>
+    <tr class="us"><td>Second Read</td><td>Doesn't guess which cases to look at. Recomputes every budget with the rules, names the first wrong line with its regulation and dollars, and publishes its false-alarm rate.</td></tr>
+  </table>
+  <p class="small">None of the vendor pages we found says it recomputes the budget line by line.</p>
+  <p class="src">Sources: SAS press release (24 Jun 2026); Deloitte SNAP payment accuracy page; Route Fifty on Michigan (26 Mar 2026); Newsweek on state AI tools (Nov 2026); FNS/Westat, SNAP risk assessment tools (updated 30 Dec 2025).</p>
+  <span class="brand">Second Read<span class="stop">.</span></span><span class="n">9</span>
 </section>
 
 </body>
