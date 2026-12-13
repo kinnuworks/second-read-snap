@@ -1,0 +1,894 @@
+[
+ {
+  "seed": 0,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 8.221
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted to a monthly amount by multiplying by 26/12 (about 2.167), which gives about $1,610.64 to $1,610.84, but the caseworker used a 2.15 multiplier to get $1,598.25."
+  }
+ },
+ {
+  "seed": 1,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 13.017
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Luis is paid biweekly, so monthly income must be converted at 26/12 (about $2,268.67), not by doubling the paycheck to $2,094.16."
+  }
+ },
+ {
+  "seed": 2,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 8.372
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "Tom pays his own heating bill, so the Michigan heating/cooling standard utility allowance should be included, but the budget shows 0; this understates the excess shelter deduction and overstates net income and the allotment."
+  }
+ },
+ {
+  "seed": 3,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 8.69
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "The 20% earned income deduction should be about $222.77 (20% of $1,113.83 in earned income), but the caseworker entered $0."
+  }
+ },
+ {
+  "seed": 4,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 5.925
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted by multiplying by 26 and dividing by 12 (about 2.1667), giving about $2,792.85 ($1,635.05 + $1,157.80), not $2,771.37, which comes from using a 2.15 multiplier."
+  }
+ },
+ {
+  "seed": 5,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 5.933
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "The household pays its own heating bill, so it is entitled to the state's heating/cooling standard utility allowance, but the budget shows $0; this also leaves the excess shelter deduction at $0 even though rent plus the allowance exceeds half of net income, and with a disabled member the deduction is uncapped."
+  }
+ },
+ {
+  "seed": 6,
+  "error_type": "std_wrong_size",
+  "planted_line": "standard_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 5.183
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 7,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 4.751
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "Maria has earned income of $1,407.99, so the 20% earned income deduction should be about $281.60 (7 CFR 273.9(d)(2)), not $0."
+  }
+ },
+ {
+  "seed": 8,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 7.363
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 9,
+  "error_type": "std_wrong_size",
+  "planted_line": "standard_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 8.576
+  },
+  "base": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "reason": "The household has 4 members (Aisha, Ava, Mia, Zoe), but the $268 standard deduction looks like the figure for a 5-person household, so the 4-person amount should be used instead."
+  }
+ },
+ {
+  "seed": 10,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 3.914
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "The household has $3,130.66 in earned income (converted correctly with the 4.3 and 2.15 factors), so the 20% earned income deduction should be about $626.13, not $0."
+  }
+ },
+ {
+  "seed": 11,
+  "error_type": "shelter_capped_ed",
+  "planted_line": "excess_shelter_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "excess_shelter_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 8.768
+  },
+  "base": {
+   "status": "checked",
+   "line": "excess_shelter_deduction",
+   "flagged": true,
+   "reason": "Darnell is 64, so the household has an elderly member and the excess shelter deduction is uncapped; the caseworker's 769 looks like the cap, but the correct amount is about 1,063 (rent 450 + utility allowance 766 = 1,216, minus half of the 307 income after other deductions, which is 153.50)."
+  }
+ },
+ {
+  "seed": 12,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 7.58
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 13,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 9.772
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "The household has $4,393.98 in earned income, so the 20% earned income deduction should be about $878.80 (7 CFR 273.9(d)(2)), not $0."
+  }
+ },
+ {
+  "seed": 14,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 7.46
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Income was converted with 2 biweekly and 4.3 weekly paychecks per month instead of 26/12 and 52/12, so earned income should be about 1604.09 + 1018.25 = 2622.34, not 2491.11."
+  }
+ },
+ {
+  "seed": 15,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 5.97
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "The household pays its own heating bill, so it qualifies for the Florida standard utility allowance, but the caseworker entered 0, which understates the excess shelter deduction."
+  }
+ },
+ {
+  "seed": 16,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 4.782
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 17,
+  "error_type": "income_source_left_out",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 6.908
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Converting all three paychecks to monthly gives about $4,357.76 (Luis weekly $352.48×52/12 ≈ $1,527.41; Tom semimonthly $1,010.03×2 = $2,020.06; weekly $186.99×52/12 ≈ $810.29), not $3,535.72, so the caseworker's figure is understated."
+  }
+ },
+ {
+  "seed": 18,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 5.386
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "Luis has $1812.23 in earned income, so the 20% earned income deduction should be about $362 (0.20 × 1812.23), not 0."
+  }
+ },
+ {
+  "seed": 19,
+  "error_type": "income_source_left_out",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 6.497
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Earned income leaves out Luis's weekly job ($157.32 × 4.3 = $676.48); the correct total is 1933.50 + 2016.23 + 676.48 = $4,626.21, not $3,949.73."
+  }
+ },
+ {
+  "seed": 20,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 3.652
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted by multiplying by 26/12 (2.1667), which gives about $2,638.89 ($1,321.19 + $1,317.70), but the caseworker used a 2.15 multiplier and got $2,618.59."
+  }
+ },
+ {
+  "seed": 21,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 5.689
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Converting pay to monthly gives 396.72×26/12 = 859.56 biweekly plus 265.55×52/12 = 1150.72 weekly, or about 2010.28, not the 1994.81 the caseworker entered."
+  }
+ },
+ {
+  "seed": 22,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 5.1
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Aisha's biweekly pay of $603.69 should be converted to a monthly amount by multiplying by 26/12 (about $1,308.00), not by 2 ($1,207.38). Total earned income should be about $3,135.89, not $3,035.27."
+  }
+ },
+ {
+  "seed": 23,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 9.142
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted with the 26/12 (2.1667) multiplier, so $700.09 × 26 ÷ 12 = $1,516.86 per month, not the $1,505.19 that comes from using a 2.15 multiplier."
+  }
+ },
+ {
+  "seed": 24,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 7.806
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "Heat is included in the rent, so the household does not qualify for the full standard utility allowance (SUA); with water and phone as its only separate bills, it qualifies only for the lower limited utility allowance (LUA), and 414.13 looks like the full SUA figure."
+  }
+ },
+ {
+  "seed": 25,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 7.673
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Maria's biweekly pay should be converted with the 26/12 (2.1667) factor, giving $1,704.32 a month, but the caseworker counted only two paychecks ($1,573.22). Correct earned income is $1,704.32 + $2,245.22 = $3,949.54, not $3,818.44."
+  }
+ },
+ {
+  "seed": 26,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 7.28
+  },
+  "base": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "reason": "The standard deduction for a 3-person household in Texas for benefit month 2026-12 (FY2026) is $209, not $217."
+  }
+ },
+ {
+  "seed": 27,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 6.985
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "The household pays its own heating bill, so the state's heating/cooling standard utility allowance must be counted, not $0. Rent plus that allowance exceeds half of the income after deductions (about $1,028), so an excess shelter deduction applies and net income and the allotment change."
+  }
+ },
+ {
+  "seed": 28,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 6.119
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted to a monthly amount by multiplying by 26/12 (about 2.167), which gives about $1,048.47, but the caseworker used a 2.15 multiplier and got $1,040.41."
+  }
+ },
+ {
+  "seed": 29,
+  "error_type": "std_wrong_size",
+  "planted_line": "standard_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 9.422
+  },
+  "base": {
+   "status": "checked",
+   "line": "standard_deduction",
+   "flagged": true,
+   "reason": "The household has 5 members (Sam, Leo, Zoe, Mia, Eli), but the $308 standard deduction looks like the 6-or-more-person amount; a 5-person household gets a lower standard deduction."
+  }
+ },
+ {
+  "seed": 30,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 7.311
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "The household pays its own heating bill, so the Michigan standard utility allowance should be applied; entering 0 leaves out the excess shelter deduction (rent $450 plus the SUA exceeds half of adjusted income), which overstates net income and the allotment."
+  }
+ },
+ {
+  "seed": 31,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 5.129
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay converts to $1086.83×26/12 = $2354.80 and weekly pay to $216.42×52/12 = $937.82, so monthly earned income is $3292.62, not $3267.29."
+  }
+ },
+ {
+  "seed": 32,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 4.889
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "The household pays water and phone bills separately, so it qualifies for a non-heat/limited utility allowance under 7 CFR 273.9(d)(6), and the caseworker entered $0."
+  }
+ },
+ {
+  "seed": 33,
+  "error_type": "shelter_capped_ed",
+  "planted_line": "excess_shelter_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "excess_shelter_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 8.645
+  },
+  "base": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "reason": "Heat is included in the rent, so the household does not qualify for the full heating/cooling standard utility allowance of 857. They pay only water and phone, so they should get the limited utility allowance (or the phone standard) instead."
+  }
+ },
+ {
+  "seed": 34,
+  "error_type": "weekly_x4",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 6.548
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Weekly pay must be converted to monthly by multiplying by 4.3, not 4: ($378.58 + $182.47) × 4.3 = $2,412.52, but the caseworker used ×4 and got $2,244.20."
+  }
+ },
+ {
+  "seed": 35,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 7.459
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Tom is paid biweekly, so the monthly figure should be $850.09 × 26 ÷ 12 ≈ $1,841.86; the caseworker multiplied by 2 instead, giving $1,700.18."
+  }
+ },
+ {
+  "seed": 36,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 5.718
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 37,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 7.925
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "Fatima's earnings of $1016.60 a month qualify for the 20% earned income deduction of $203.32, but the caseworker entered 0."
+  }
+ },
+ {
+  "seed": 38,
+  "error_type": "sua_basic",
+  "planted_line": "utility_allowance",
+  "ours": {
+   "status": "checked",
+   "line": "utility_allowance",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 6.615
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "James's biweekly pay should be converted with 26/12 (about 2.167), giving $1,335.08 a month, not with a 2.15 multiplier; with Tom's $2,285.60 the correct earned income is $3,620.68, not $3,610.41."
+  }
+ },
+ {
+  "seed": 39,
+  "error_type": "dependent_care_omitted",
+  "planted_line": "dependent_care_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "dependent_care_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 5.202
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted by multiplying by 26 and dividing by 12 (865.85 × 26 / 12 = 1876.01), but the caseworker used a 2.15 multiplier, which gives 1861.58."
+  }
+ },
+ {
+  "seed": 40,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 9.839
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 41,
+  "error_type": "weekly_x4",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 7.92
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Converting each paycheck to a monthly amount (weekly × 52/12, biweekly × 26/12) gives 1427.36 + 1084.07 + 1844.59 + 1131.78 = 5487.80, not 5193.36."
+  }
+ },
+ {
+  "seed": 42,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 5.496
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted using 26 pay periods / 12 months ($743.86 × 26 ÷ 12 ≈ $1,611.80), not simply doubled to $1,487.72."
+  }
+ },
+ {
+  "seed": 43,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "correct",
+   "seconds": 4.615
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "reason": "Aisha has $828.74 in monthly earned income, so the 20% earned income deduction should be about $165.75, not $0."
+  }
+ },
+ {
+  "seed": 44,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 6.549
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 45,
+  "error_type": "weekly_x4",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 6.707
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Weekly pay must be converted to monthly by multiplying by 4.3 (7 CFR 273.10(c)(1)(i)), giving about $2,172.15 (505.15 × 4.3), not $2,020.60, which multiplies by 4."
+  }
+ },
+ {
+  "seed": 46,
+  "error_type": "biweekly_x2",
+  "planted_line": "earned_income",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "direction": "overpaid",
+   "seconds": 10.913
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Biweekly pay must be converted to monthly by multiplying by 26/12 (about 4.333 weeks of pay per month), giving $622.37 × 26 ÷ 12 ≈ $1,348.47, not $622.37 × 2 = $1,244.74."
+  }
+ },
+ {
+  "seed": 47,
+  "error_type": "dependent_care_omitted",
+  "planted_line": "dependent_care_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "dependent_care_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 5.981
+  },
+  "base": {
+   "status": "checked",
+   "line": "dependent_care_deduction",
+   "flagged": true,
+   "reason": "The $600.00 monthly child care cost needed so Sam can work is an allowable dependent care deduction under 7 CFR 273.9(d)(4), but the budget shows $0."
+  }
+ },
+ {
+  "seed": 48,
+  "error_type": "",
+  "planted_line": "",
+  "ours": {
+   "status": "checked",
+   "line": null,
+   "flagged": false,
+   "direction": "correct",
+   "seconds": 6.416
+  },
+  "base": {
+   "status": "checked",
+   "line": null,
+   "flagged": false
+  }
+ },
+ {
+  "seed": 49,
+  "error_type": "eid_omitted",
+  "planted_line": "earned_income_deduction",
+  "ours": {
+   "status": "checked",
+   "line": "earned_income_deduction",
+   "flagged": true,
+   "direction": "underpaid",
+   "seconds": 7.683
+  },
+  "base": {
+   "status": "checked",
+   "line": "earned_income",
+   "flagged": true,
+   "reason": "Rosa's biweekly pay should be converted with the 26/12 factor (799.44 × 26 ÷ 12 = 1732.12), not 2.15. Her pay plus Joe's 1599.15 gives 3331.27, not 3317.95."
+  }
+ }
+]
