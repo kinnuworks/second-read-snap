@@ -10,7 +10,7 @@ An AI model only reads the case note. The budget is computed by PolicyEngine-US,
 
 ![Second Read catching a second job left out of a budget](docs/core-loop.gif)
 
-Live demo: https://resorts-zoloft-interstate-cosmetics.trycloudflare.com (served from the team's machine, with the rules engine in a BoxLite microVM whose outbound network is off).
+Live demo: https://views-teens-examines-athletics.trycloudflare.com (served from the team's machine, with the rules engine in a BoxLite microVM whose outbound network is off).
 
 ## Try it in 30 seconds
 
