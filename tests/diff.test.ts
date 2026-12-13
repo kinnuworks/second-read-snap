@@ -44,11 +44,20 @@ test("a zero on an income, net income or allotment line isn't called a deduction
   assert.match(explain("dependent_care_deduction", 0, 200, h), /deduction was left out/);
 });
 
-test("an allotment off by $1 is a finding: allotments are whole dollars, so they must match exactly", () => {
+test("an allotment above the household's maximum is a finding, even by $1", () => {
   const c = cases.find((x) => !x.error)!;
-  const ea = c.engine.lines.find((l) => l.key === "allotment")!.value;
-  const r = compare(c.household, { ...c.worker, allotment: ea + 1 }, c.engine);
+  const max = c.engine.lines!.find((l) => l.key === "max_allotment")!.value;
+  const lines = c.engine.lines!.map((l) => (l.key === "allotment" ? { ...l, value: max } : l));
+  const r = compare(c.household, { ...c.worker, allotment: max + 1 }, { ...c.engine, lines });
   assert.equal(r.direction, "overpaid");
   assert.equal(r.allotment_difference, 1);
   assert.ok(r.findings.some((f) => f.key === "allotment"));
+});
+
+test("a $1 allotment difference under the maximum is rounding, not a finding", () => {
+  const v = (x: Case, k: string) => x.engine.lines!.find((l) => l.key === k)!.value;
+  const c = cases.find((x) => !x.error && v(x, "allotment") < v(x, "max_allotment"))!;
+  const ea = c.engine.lines!.find((l) => l.key === "allotment")!.value;
+  const r = compare(c.household, { ...c.worker, allotment: ea + 1 }, c.engine);
+  assert.equal(r.direction, "correct");
 });
