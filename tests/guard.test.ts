@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkHousehold, checkWorker, RateLimiter } from "../src/lib/guard.ts";
+import { callerKey, checkHousehold, checkWorker, RateLimiter } from "../src/lib/guard.ts";
 
 const ok = {
   state: "OH",
@@ -66,4 +66,12 @@ test("a negative budget line is refused", () => {
   assert.match(checkWorker({ allotment: -5 }) ?? "", /negative/);
   assert.match(checkWorker({ allotment: 400, earned_income: -1 }) ?? "", /negative/);
   assert.equal(checkWorker({ allotment: 400, earned_income: 0 }), null);
+});
+
+test("the caller key trusts only Cloudflare's address; forwarded headers can't mint new keys", () => {
+  const req = (h: Record<string, string>) => new Request("http://x/api/check", { headers: h });
+  assert.equal(callerKey(req({ "cf-connecting-ip": "203.0.113.7", "x-forwarded-for": "1.2.3.4" })), "203.0.113.7");
+  assert.equal(callerKey(req({ "x-forwarded-for": "1.2.3.4" })), callerKey(req({ "x-forwarded-for": "5.6.7.8" })));
+  assert.equal(callerKey(req({ "x-real-ip": "9.9.9.9" })), callerKey(req({})));
+  assert.notEqual(callerKey(req({})), "local");
 });
