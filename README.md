@@ -29,8 +29,21 @@ The buyers are the 53 state and territory SNAP agencies, specifically their qual
 
 - How it's sold: a yearly licence per state agency, with the local mode (BoxLite, network off) for agencies whose security rules keep case data in-house, and the hosted mode (Sandcovery) for counties and pilots.
 - How it gets adopted: first, a state QC unit runs it over its own sample of already-reviewed cases. The test passes if it finds at least 90% of the variances QC found, with at most 5% false alarms. Next it goes to supervisors' second-party reviews of new workers' cases, which states already do before certification (FNS payment accuracy tips). After that comes an API for eligibility-system vendors, so the check runs when a worker saves a budget.
-- What exists today: states use error-proofing tools that let supervisors review cases before certification, and pre-certification review tools (FNS). Those tools route a case to a reviewer; the reviewer still does the arithmetic by hand. Second Read redoes that arithmetic with a rules engine and points to the line. An AI model reviewing on its own misses more and raises more false alarms (see Evidence).
-- Next: the Wellknown listing so other agents can call the check, more states' published standards checked against their manuals, and a held-out test on real redacted case files with a state partner.
+- The money already moving: Nevada spent about $1 million on SAS's payment integrity tool, and Florida's lawmakers approved $4 million for machine learning (Newsweek, Nov 2026). Virginia's payment accuracy work includes a $1.7 million KPMG contract (Virginia Mercury, Jan 2026).
+- Next: the Wellknown listing for the MCP tool (`/api/mcp`, built), more states' published standards checked against their manuals, and a held-out test on real redacted case files with a state partner.
+
+## How it compares
+
+| Who | What it does, in its own words | How Second Read differs |
+|---|---|---|
+| Supervisor second-party review (FNS payment accuracy tips) | "second-party reviews of cases processed by new staff before those cases are certified"; "error proofing tools that allow supervisors to review cases before certification" | Second Read is the second read: it hands the reviewer the recomputed budget and the first wrong line |
+| State risk-assessment tools (FNS study, Dec 2025) | 15 of 43 responding agencies use one; Kansas's and Missouri's "were not effective at identifying cases with errors" | It doesn't score risk. It reruns the rules on every case, so it isn't guessing which ones to look at |
+| Michigan MiCARA (Google Vertex AI) | AI "alongside rules-based indicators to identify potential errors or inconsistencies before a SNAP case is approved"; how often it wrongly flags a case hasn't been disclosed (Newsweek) | The numbers come from a rules engine, not the model, and the false-alarm rate is published: 0 in 50 on the latest held-out test |
+| SAS Payment Integrity (Nevada) | "monthly risk scoring for which determinations are most likely to be in error" | Before approval, not after; names the line, the rule and the dollars |
+| Deloitte, Maximus | "AI-driven quality control screens build error profiles and prompt staff to review flagged cases"; "detect data inconsistencies and flag accuracy issues" | Their public pages describe flags and profiles; none we found says it recomputes the budget line by line |
+| PolicyEngine household API, Code for America's SNAP Policy Navigator | A calculator for "case-management software, eligibility screeners, financial planning calculators"; policy answers for caseworkers | Second Read runs PolicyEngine-US under the supervisor's review step and compares it with the caseworker's own budget |
+
+Sources: FNS payment accuracy tips (updated 28 Apr 2026); FNS/Westat, SNAP risk assessment tools (updated 30 Dec 2025); Newsweek on state AI tools (Nov 2026); Route Fifty on Michigan (26 Mar 2026); SAS press release (24 Jun 2026); Deloitte SNAP payment accuracy page; Maximus press release (27 Jan 2026); PolicyEngine household API docs; Code for America (8 May 2026); Virginia Mercury via Yahoo (5 Jan 2026).
 
 ## How it works
 
@@ -77,6 +90,7 @@ Limits, in numbers: zero real users and zero real case files; 400 synthetic held
 - Run the checks: `./check.sh` (typecheck, the published-example tests, the comparison on 50 seeded cases, and the browser walk-through with a video).
 - The evaluation plan, committed before any run: `evidence/EVAL_PLAN.md`.
 - Raw results per case: `evidence/results-test/rows.json`, `evidence/results-test2/rows.json`.
+- Call it from an agent: Second Read is an MCP tool at `/api/mcp` (Streamable HTTP, JSON responses; tool `second_read`, takes `note` and `worker`). For example: `curl -s -X POST <live link>/api/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`.
 
 ## What doesn't work yet
 
